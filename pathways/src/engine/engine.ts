@@ -84,7 +84,7 @@ export function results(m: Module, s: Session): Results {
     if (node?.type !== 'question') continue;
     const option = node.options.find((o) => o.id === step.optionId);
     if (!option) continue;
-    option.tags.forEach((t) => tags.add(t));
+    option.tags.forEach((t) => t.trim() && tags.add(t.trim()));
     // A question revisited through a loop scores once, on the first answer.
     const best = Math.max(0, ...node.options.map((o) => o.score));
     if (seen.has(node.id) || best === 0) continue;
