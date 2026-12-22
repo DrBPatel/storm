@@ -244,7 +244,7 @@ function fillPositions(m: Module): Module {
 function Preview({ module, from, onClose }: { module: Module; from: string; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => ref.current?.showModal(), []);
-  // Close events from the nested urgent-care dialog bubble in React, so check the target.
+  // Close events from the nested emergency dialog bubble in React, so check the target.
   return (
     <dialog ref={ref} className="overlay" aria-label="Preview" onClose={(e) => e.target === ref.current && onClose()}>
       <Player module={module} previewFrom={from} onExit={() => ref.current?.close()} />
@@ -279,7 +279,7 @@ function ModuleForm({ module: m, onChange }: { module: Module; onChange: (m: Mod
       <Text label="Where the content came from" rows={2} value={m.provenance} onChange={(provenance) => onChange({ ...m, provenance })} />
       {config.urgentCare && (
         <fieldset className="group">
-          <legend>Urgent-care advice</legend>
+          <legend>Emergency advice</legend>
           <p className="hint">One tap away on every screen of this module.</p>
           <Text label="Heading" value={u.heading} onChange={(heading) => setUrgent({ heading })} />
           <Text label="Introduction" value={u.intro} onChange={(intro) => setUrgent({ intro })} />

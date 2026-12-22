@@ -76,7 +76,7 @@ export function validate(m: Module): Issue[] {
   if (config.urgentCare) {
     const u = m.urgentCare;
     if (!u || isBlank(u.heading) || isBlank(u.action) || !filled(u.signs).length)
-      add('reviewed', 'urgent-care', 'Urgent-care advice needs a heading, at least one sign and an action.');
+      add('reviewed', 'urgent-care', 'Emergency advice needs a heading, at least one sign and an action.');
   }
   scanProse([m.title, m.goal, m.provenance, m.urgentCare]);
 

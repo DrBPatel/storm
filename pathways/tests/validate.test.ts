@@ -54,7 +54,7 @@ describe('publishing checks', () => {
     expect(validate(mod([video('a', 'end', { script }), outcome()]))[0].message).toMatch(/^2 gaps/);
   });
 
-  it('finds clinical gaps anywhere, including urgent-care advice', () => {
+  it('finds clinical gaps anywhere, including emergency advice', () => {
     expect(codes(mod([video('a', 'end', { script: 'x [CLINICIAN TO COMPLETE: dose]' }), outcome()]))).toContain('gap');
     const parent = mod([video('a', 'end'), outcome('end', { nextSteps: [{ text: 'n' }], questions: [{ text: 'q' }] })], {
       audience: 'parent', urgentCare: { heading: 'H', intro: '', signs: ['[CLINICIAN TO COMPLETE]'], action: 'A' },

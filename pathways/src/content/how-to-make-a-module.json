@@ -178,7 +178,7 @@
       "id": "parents",
       "type": "info",
       "title": "Writing for parents",
-      "body": "Parents choose what to read. The module never works out what is wrong with a child.\n\n- Offer topics: “Read about pain”.\n- Don’t ask about symptoms: “Does your child have pain?”\n- Show options with equal weight. Don’t recommend one.\n- Fill in the urgent-care advice. It appears on every screen.",
+      "body": "Parents choose what to read. The module never works out what is wrong with a child.\n\n- Offer topics: “Read about pain”.\n- Don’t ask about symptoms: “Does your child have pain?”\n- Show options with equal weight. Don’t recommend one.\n- Fill in the emergency advice. It appears on every screen.",
       "next": "q3"
     },
     {

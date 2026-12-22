@@ -71,7 +71,7 @@ export function UrgentAdvice({ module: m, heading: H = 'h2' }: { module: Module;
 }
 
 /** Opens over the current screen, so nobody loses their place. */
-export function UrgentButton({ module: m, label = 'Urgent care' }: { module: Module; label?: string }) {
+export function UrgentButton({ module: m, label = 'Emergency signs' }: { module: Module; label?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   if (!m.urgentCare) return null;

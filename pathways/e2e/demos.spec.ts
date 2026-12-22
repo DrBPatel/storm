@@ -10,7 +10,7 @@ test('library fits a phone, is accessible and offers urgent advice', async ({ pa
   await noSidewaysScroll(page);
   await accessible(page);
   await page.getByText('Parent', { exact: true }).first().click();
-  await expect(page.getByRole('button', { name: 'Urgent care' })).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Emergency signs' })).toHaveCount(2);
   await expect(page.locator('.module-row')).toHaveCount(2);
 });
 
@@ -21,7 +21,7 @@ test('umbilical hernia, parent: every section, start to finish', async ({ page }
   await parentScreen(page, 'Umbilical hernia: a guide for parents', ED);
   await press(page, 'Start');
   await expect(page.getByText('Most umbilical hernias don’t need surgery.')).toBeVisible();
-  for (const name of ['What an umbilical hernia is', 'What usually happens', 'When to seek urgent care']) {
+  for (const name of ['What an umbilical hernia is', 'What usually happens', 'Emergency signs']) {
     await parentScreen(page, name, ED);
     await next(page);
   }

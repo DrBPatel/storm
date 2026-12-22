@@ -36,6 +36,11 @@ describe('built-in modules', () => {
   });
 });
 
+it('“urgent care” only ever means the clinic', () => {
+  for (const m of BUILTINS)
+    for (const t of prose(m)) expect(t.replace(/GP urgent care clinic/g, '')).not.toMatch(/urgent[- ]care/i);
+});
+
 describe('umbilical hernia clinical position', () => {
   const parent = byId('umbilical-hernia-parent');
   const text = (id: string) => prose(parent.nodes.find((n) => n.id === id)).join(' ');
@@ -54,7 +59,7 @@ describe('umbilical hernia clinical position', () => {
     expect(u.action).toBe('Go to the emergency department now. Don’t wait for an appointment.');
   });
   it('gives the waiting steps in order, and sends emergency signs past them', () => {
-    expect(text('pain')).toMatch(/Your GP\n- An urgent care clinic\n- The emergency department[\s\S]*skip these steps and go straight to the emergency department:\n- The lump is hard/);
+    expect(text('pain')).toMatch(/Your GP\n- A GP urgent care clinic\n- The emergency department[\s\S]*skip these steps and go straight to the emergency department:\n- The lump is hard/);
   });
   it('separates mild pain from emergency pain, the same way on every screen', () => {
     expect(text('pain')).toContain('If the pain is mild and the lump goes back in, arrange an appointment with a surgeon');

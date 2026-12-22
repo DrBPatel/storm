@@ -7,10 +7,10 @@ These block review. The app marks each one as a gap.
 1. **No pain, older than 5 years.** Answered by A/Prof Patel, still DRAFT: repair if the family has concerns, after going through benefits and risks. Still a gap: the plan if they have no concerns, and referral urgency.
 2. **Sore lumps.** Answered by A/Prof Patel, still DRAFT: stuck and sore, emergency department. Mild pain and it goes back in, surgical appointment. Severe pain, emergency department, because it could be something else that is serious. This narrows the original "tender" sign. A lump that won't go back in stays an emergency even if it isn't sore, as first supplied. Telling mild from severe, also answered: parents know their child. Severe pain, inconsolable despite the usual calming, or a worried parent means the emergency department. I treated these as any one, not all three, because that is the safer reading.
 3. **Does "4 to 5 years" include a child aged 5 and 11 months?**
-4. **Referral urgency and waiting times.** A/Prof Patel ruled a timeframe for the surgical appointment out of scope for parents. Instead, still DRAFT: GP, then urgent care clinic, then emergency department, and families can ring other surgeons. I added that emergency signs skip these steps, to match his emergency position. GP referral urgency is still a gap for every group except emergency, because the brief asked for it.
+4. **Referral urgency and waiting times.** A/Prof Patel ruled a timeframe for the surgical appointment out of scope for parents. Instead, still DRAFT: GP, then GP urgent care clinic, then emergency department, and families can ring other surgeons. I added that emergency signs skip these steps, to match his emergency position. GP referral urgency is still a gap for every group except emergency, because the brief asked for it.
 5. **Large defects and associated conditions.** Gaps, as instructed.
 6. **Rare risks.** "X in 100" can't show 1 in 10,000. A value below 1 shows as "Fewer than 1 in 100". Is that enough for anaesthetic risk?
-7. **Hydronephrosis urgent care.** No position was supplied. I wrote general wording: "Contact your maternity unit or go to the emergency department. Don't wait for an appointment." It needs approval. Specific signs are gaps.
+7. **Hydronephrosis emergency advice.** No position was supplied. I wrote general wording: "Contact your maternity unit or go to the emergency department. Don't wait for an appointment." It needs approval. Specific signs are gaps.
 8. **Hydronephrosis content.** No position was supplied, so almost every clinical statement is a gap. Its GP quiz tests communication and handover only.
 9. **Checklist items and suggested questions** ("What matters to you", "Questions for the surgeon") are my wording. Please check they are balanced.
 10. **GP quiz cases for umbilical hernia** are my wording. The answers use only the supplied position.
@@ -25,7 +25,8 @@ These block review. The app marks each one as a gap.
 - **"Review date" means the date the source was last checked.** It can't be in the future. Nothing expires yet.
 - **Review is on trust.** There are no logins, so anyone can type a clinician's name. This needs real accounts before live use.
 - **Imports always arrive as drafts.**
-- **Urgent-care advice** is a button fixed to the top of every parent screen, on each parent module in the library, in the preview and on the printout.
+- **"Urgent care" only ever means a GP urgent care clinic.** Those clinics are a real service, so the red button and its page are called "Emergency signs". The JSON field is still `urgentCare`, so existing files keep working.
+- **Emergency advice** is a button fixed to the top of every parent screen, on each parent module in the library, in the preview and on the printout.
 - **No emergency phone number.** The country wasn't given.
 
 ## Product
@@ -41,7 +42,7 @@ These block review. The app marks each one as a gap.
 ## Design
 
 - **Brand blue and green are too light for text on white**, so text uses darker shades (`#00608a`, `#356a1b`). Buttons put dark text on brand blue.
-- **Red is kept for urgent care and errors.**
+- **Red is kept for emergencies and errors.**
 - **Icon arrays use filled and outlined circles in one dark colour**, so they work in print and for colour-blind readers, and neither option looks better.
 - **Fonts are bundled.** The app calls no outside service.
 

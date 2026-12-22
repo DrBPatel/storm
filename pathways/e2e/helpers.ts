@@ -22,7 +22,7 @@ export async function parentScreen(page: Page, name: string, action: RegExp) {
   await noSidewaysScroll(page);
   await accessible(page);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const urgent = page.getByRole('button', { name: 'Urgent care' });
+  const urgent = page.getByRole('button', { name: 'Emergency signs' });
   await expect(urgent).toBeInViewport();
   await urgent.click();
   await expect(page.getByRole('dialog').getByText(action)).toBeVisible();

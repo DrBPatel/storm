@@ -48,7 +48,7 @@ Put the file in `public/videos/` and enter `videos/name.mp4` as the video link, 
 
 | To reach | Must have |
 | --- | --- |
-| Clinician reviewed | No dead ends or unreachable nodes, no `[CLINICIAN TO COMPLETE]` gaps, every figure with a source and review date, no figures loose in text, balanced options, urgent-care advice (parents), a named reviewer |
+| Clinician reviewed | No dead ends or unreachable nodes, no `[CLINICIAN TO COMPLETE]` gaps, every figure with a source and review date, no figures loose in text, balanced options, emergency advice (parents), a named reviewer |
 | Published | All of that, plus a video and captions for every video node |
 
 Changing the content of a reviewed or published module returns it to draft. Moving nodes on the map doesn't.

@@ -82,7 +82,7 @@ export function NodeForm({ module: m, node: n, onChange }: { module: Module; nod
       {n.type === 'info' && (
         <>
           <Text label="Text" rows={8} value={n.body} onChange={(body) => onChange({ ...n, body })} hint="Leave a blank line between paragraphs. Start a line with “- ” for a bullet." />
-          {config.urgentCare && <Check label="Show the urgent-care advice on this page" checked={!!n.urgent} onChange={(u) => onChange({ ...n, urgent: u || undefined })} />}
+          {config.urgentCare && <Check label="Show the emergency advice on this page" checked={!!n.urgent} onChange={(u) => onChange({ ...n, urgent: u || undefined })} />}
         </>
       )}
       {n.type === 'question' && (

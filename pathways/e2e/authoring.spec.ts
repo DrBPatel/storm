@@ -45,7 +45,7 @@ test('make a parent module with the wizard on a phone, then play it', async ({ p
   await next(page);
   await h1(page, 'Your summary');
   await expect(page.getByText('Bring this summary')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Urgent care' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Emergency signs' })).toBeVisible();
 });
 
 test('wizard: two outcomes for a trainee, with gaps on the wrong path', async ({ page }) => {
@@ -168,10 +168,10 @@ test('a demo cannot be marked reviewed while gaps remain; bad files are refused'
   await expect(page.getByRole('alert')).toContainText('not valid JSON');
 });
 
-test('preview keeps urgent care working inside the editor', async ({ page }) => {
+test('preview keeps emergency signs working inside the editor', async ({ page }) => {
   await page.goto('/#/edit/umbilical-hernia-parent');
   await press(page, 'Preview');
-  await press(page, 'Urgent care');
+  await press(page, 'Emergency signs');
   await press(page, 'Close and go back');
   await h1(page, 'What an umbilical hernia is');
 });

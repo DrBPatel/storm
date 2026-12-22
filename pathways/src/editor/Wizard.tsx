@@ -143,7 +143,7 @@ export function Wizard() {
               {p.branches.map((b, i) => <Text key={i} label={b.label} rows={4} value={b.script} onChange={(script) => setBranch(i, { script })} />)}
               {config.urgentCare && (
                 <fieldset className="group">
-                  <legend>Urgent-care advice</legend>
+                  <legend>Emergency advice</legend>
                   <p className="hint">One tap away on every screen of this module.</p>
                   <Lines label="Signs" value={p.urgentCare.signs} onChange={(signs) => set({ urgentCare: { ...p.urgentCare, signs } })} />
                   <Text label="What to do" rows={2} value={p.urgentCare.action} onChange={(action) => set({ urgentCare: { ...p.urgentCare, action } })} />

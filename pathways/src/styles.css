@@ -1,7 +1,7 @@
 :root {
   --blue: #009fe3;
   --yellow: #fdc600;
-  --red: #dc0046; /* Kept for urgent care and errors. */
+  --red: #dc0046; /* kept for emergencies and errors. */
   --green: #4b9228;
   --ink: #0b2a3a;
   --link: #00608a; /* Darker blue: the brand blue is too light for text on white. */
