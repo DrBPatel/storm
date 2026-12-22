@@ -136,6 +136,12 @@ function EditorView({ module: raw }: { module: Module }) {
     [m],
   );
 
+  // Open on the first few nodes at a readable size. The fit button in the corner shows everything.
+  const [opening] = useState(() => ({
+    nodes: [...m.nodes].sort((a, b) => a.position!.y - b.position!.y).slice(0, 3).map((n) => ({ id: n.id })),
+    maxZoom: 1,
+  }));
+
   const connect = (c: Connection) => {
     const from = m.nodes.find((n) => n.id === c.source);
     if (from && c.sourceHandle && c.source !== c.target) setNode(withLink(from, c.sourceHandle, c.target), '');
@@ -174,7 +180,7 @@ function EditorView({ module: raw }: { module: Module }) {
           </div>
           <div className="canvas">
             <ReactFlow
-              nodes={flowNodes} edges={edges} nodeTypes={nodeTypes} fitView minZoom={0.1} deleteKeyCode={null}
+              nodes={flowNodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={opening} minZoom={0.1} deleteKeyCode={null}
               onNodesChange={(c) => {
                 setFlowNodes((old) => c.applyTo(old));
                 const picked = c.getByType('select').find((x) => x.selected);

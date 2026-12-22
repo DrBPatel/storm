@@ -80,15 +80,21 @@ export function validate(m: Module): Issue[] {
   }
   scanProse([m.title, m.goal, m.provenance, m.urgentCare]);
 
-  const reachable = new Set<string>();
-  const queue: Link[] = [m.startId];
-  while (queue.length) {
-    const id = queue.pop()!;
-    const node = id === null ? undefined : byId.get(id);
-    if (!node || reachable.has(node.id)) continue;
-    reachable.add(node.id);
-    queue.push(...linksOf(node).map((l) => l.target));
-  }
+  const reachFrom = (from: Link) => {
+    const found = new Set<string>();
+    const queue: Link[] = [from];
+    while (queue.length) {
+      const id = queue.pop()!;
+      const node = id === null ? undefined : byId.get(id);
+      if (!node || found.has(node.id)) continue;
+      found.add(node.id);
+      queue.push(...linksOf(node).map((l) => l.target));
+    }
+    return found;
+  };
+  const isOpen = (n: ModuleNode) =>
+    (n.type === 'question' && !n.options.length) || linksOf(n).some((l) => l.target === null || !byId.has(l.target));
+  const reachable = reachFrom(m.startId);
 
   for (const n of m.nodes) {
     const flag = (blocks: Issue['blocks'], code: string, message: string) => add(blocks, code, message, n.id);
@@ -106,8 +112,9 @@ export function validate(m: Module): Issue[] {
           ? `Dead end: ${open.length === 1 ? '1 answer leads' : `${open.length} answers lead`} nowhere.`
           : 'Dead end: choose what comes next.',
       );
-    else if (n.type !== 'outcome' && stepsToOutcome(m, n.id) === null)
-      flag('reviewed', 'dead-end', 'Dead end: no path from here reaches an outcome.');
+    // A closed loop. If an open link further on explains it, that node is already flagged.
+    else if (n.type !== 'outcome' && stepsToOutcome(m, n.id) === null && ![...reachFrom(n.id)].some((id) => isOpen(byId.get(id)!)))
+      flag('reviewed', 'dead-end', 'Dead end: this loop never reaches an outcome.');
 
     checkContent(n, flag);
     const { title, ...rest } = n;
@@ -117,7 +124,7 @@ export function validate(m: Module): Issue[] {
 
   function scanProse(value: unknown, nodeId?: string) {
     const text = prose(value);
-    const gaps = text.filter((t) => GAP_PATTERN.test(t)).length;
+    const gaps = text.reduce((n, t) => n + t.split(/\[CLINICIAN TO COMPLETE/i).length - 1, 0);
     if (gaps) add('reviewed', 'gap', `${gaps} ${gaps === 1 ? 'gap' : 'gaps'} for a clinician to complete.`, nodeId);
     const stat = text.map((t) => STATISTIC.exec(t)?.[0]).find(Boolean);
     if (stat)

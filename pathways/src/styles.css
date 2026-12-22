@@ -124,6 +124,7 @@ input[type='checkbox'] { width: 24px; height: 24px; margin: 0; flex-shrink: 0; a
 .compare thead th + th { border-left: 1px solid #fff; }
 .compare td + td { border-left: 1px solid var(--line); }
 .row-title th { background: var(--wash); font: 700 1.05rem/1.2 var(--head); }
+.compare td > :last-child, .compare td .block:last-child p:last-child { margin-bottom: 0; }
 .compare ul { padding-left: 1rem; }
 .likelihood + .likelihood { border-top: 1px solid var(--line); padding-top: .6rem; }
 .likelihood p { margin-bottom: .4rem; }
@@ -180,7 +181,7 @@ input[type='checkbox'] { width: 24px; height: 24px; margin: 0; flex-shrink: 0; a
 .step-question { border-top-color: var(--yellow); }
 .step-info, .step-checklist, .step-riskBenefit { border-top-color: var(--green); }
 .step-outcome { border-top-color: var(--ink); }
-.step.is-selected { border-color: var(--ink); box-shadow: 0 0 0 3px rgb(0 159 227 / .4); }
+.step.is-selected { border-inline-color: var(--ink); border-bottom-color: var(--ink); box-shadow: 0 0 0 3px rgb(0 159 227 / .4); }
 .step-type { color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; }
 .step-issues { color: var(--red); font-weight: 700; }
 .step-title { font-weight: 700; }
@@ -198,6 +199,7 @@ input[type='checkbox'] { width: 24px; height: 24px; margin: 0; flex-shrink: 0; a
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+@page { margin: 15mm; }
 @media print {
   .player-bar, .player-nav, .no-print { display: none !important; }
   .print-only { display: block; }

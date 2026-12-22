@@ -1,0 +1,53 @@
+# Decisions
+
+## Clinical questions for A/Prof Patel
+
+These block review. The app marks each one as a gap.
+
+1. **No pain, older than 5 years.** The draft position covers under 4, and 4 to 5. It says nothing about older children. Both versions show a gap.
+2. **"Tender" (emergency) and "pain that comes and goes" (surgical review) could be confused.** A parent may not know which applies if the lump is sore today. The pain page repeats the emergency signs. Is there clearer wording?
+3. **Does "4 to 5 years" include a child aged 5 and 11 months?**
+4. **Referral urgency.** Only the emergency group has one. The other groups are gaps.
+5. **Large defects and associated conditions.** Gaps, as instructed.
+6. **Rare risks.** "X in 100" can't show 1 in 10,000. A value below 1 shows as "Fewer than 1 in 100". Is that enough for anaesthetic risk?
+7. **Hydronephrosis urgent care.** No position was supplied. I wrote general wording: "Contact your maternity unit or go to the emergency department. Don't wait for an appointment." It needs approval. Specific signs are gaps.
+8. **Hydronephrosis content.** No position was supplied, so almost every clinical statement is a gap. Its GP quiz tests communication and handover only.
+9. **Checklist items and suggested questions** ("What matters to you", "Questions for the surgeon") are my wording. Please check they are balanced.
+10. **GP quiz cases for umbilical hernia** are my wording. The answers use only the supplied position.
+
+## Safety
+
+- **Parents choose topics. They never answer questions about symptoms.** Parent answers can't carry a score.
+- **Typed notes are never stored**, only ticks, and only until the tab closes. A GP's reflection isn't stored either.
+- **A figure without a number, source or review date is hidden**, not just blocked. An empty icon grid would read as "0 in 100".
+- **Figures typed into ordinary text are flagged and block review**, for example "5%" or "one in five". The check matches common patterns and won't catch every phrasing.
+- **Options must be equally complete.** If one has risks listed, so must the other.
+- **"Review date" means the date the source was last checked.** It can't be in the future. Nothing expires yet.
+- **Review is on trust.** There are no logins, so anyone can type a clinician's name. This needs real accounts before live use.
+- **Imports always arrive as drafts.**
+- **Urgent-care advice** is a button fixed to the top of every parent screen, on each parent module in the library, in the preview and on the printout.
+- **No emergency phone number.** The country wasn't given.
+
+## Product
+
+- **"Finish with what matters to you"**: the hernia path runs questions for the surgeon, then what matters, then the summary.
+- **Two node types were added to the four requested**: Compare options (the risk-benefit node) and Checklist. Both work in any module.
+- **Scores count the first answer** to a question and only questions the person saw. Going back undoes an answer, so scores are for learning, not assessment.
+- **No pass marks.** Trainee gaps and student review topics are any topic with a lost point. A threshold would have been invented.
+- **Unreachable nodes and dead ends block review.** Missing videos and captions block publishing only.
+- **The wizard makes one question.** Add more in the editor.
+- **The training course is a student module**, because mastery and topics to review suit it. Its umbrella example uses made-up numbers and says so.
+
+## Design
+
+- **Brand blue and green are too light for text on white**, so text uses darker shades (`#00608a`, `#356a1b`). Buttons put dark text on brand blue.
+- **Red is kept for urgent care and errors.**
+- **Icon arrays use filled and outlined circles in one dark colour**, so they work in print and for colour-blind readers, and neither option looks better.
+- **Fonts are bundled.** The app calls no outside service.
+
+## Technical
+
+- **It lives in `pathways/`** because this repository holds an unrelated Python project, which is unchanged.
+- **React Flow (MIT) draws the map.** It loads only for authors. Every link can also be set from a form, without dragging.
+- **Modules are saved in one browser.** Two tabs editing at once will overwrite each other.
+- **Video files aren't stored**, because local storage is too small. Use links.

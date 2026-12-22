@@ -93,8 +93,21 @@ export function Outcome(p: Props) {
           </section>
         );
       })}
+      {config.results.includes('summary') && <PrintAppendix {...p} />}
       <button type="button" className="btn btn-primary no-print" onClick={() => window.print()}>Print or save as PDF</button>
     </>
+  );
+}
+
+/** Paper only: the comparison they saw, and the urgent advice that is one tap away on screen. */
+function PrintAppendix({ module: m, session }: Props) {
+  const compared = visited(m, session).filter((n): n is RiskBenefitNode => n.type === 'riskBenefit');
+  return (
+    <div className="print-only">
+      <UrgentAdvice module={m} />
+      {compared.map((n) => <section key={n.id} className="panel"><h2>{n.title}</h2><RichText text={n.intro} /><RiskBenefit node={n} /></section>)}
+      <p>{m.title}. Printed {today()}. {m.provenance}</p>
+    </div>
   );
 }
 
@@ -107,7 +120,6 @@ function Summary({ module: m, session, responses }: Props) {
   const seen = visited(m, session);
   const read = seen.filter((n) => n.type === 'video' || n.type === 'info' || n.type === 'riskBenefit');
   const lists = seen.filter((n): n is ChecklistNode => n.type === 'checklist');
-  const compared = seen.filter((n): n is RiskBenefitNode => n.type === 'riskBenefit');
   return (
     <>
       {lists.map((n) => {
@@ -126,11 +138,6 @@ function Summary({ module: m, session, responses }: Props) {
         <h2>What you read</h2>
         {read.length ? <ul>{read.map((n) => <li key={n.id}>{n.title}</li>)}</ul> : <p>Nothing yet.</p>}
       </section>
-      <div className="print-only">
-        {compared.map((n) => <section key={n.id} className="panel"><h2>{n.title}</h2><RichText text={n.intro} /><RiskBenefit node={n} /></section>)}
-        <UrgentAdvice module={m} />
-        <p>{m.title}. Printed {today()}. {m.provenance}</p>
-      </div>
     </>
   );
 }

@@ -25,6 +25,11 @@ describe('graph checks', () => {
     expect(codes(mod([video('a', 'b'), video('b', 'a'), outcome()]), 'a')).toContain('dead-end');
   });
 
+  it('blames only the node with the missing link, not everything before it', () => {
+    const issues = validate(mod([video('a', 'b'), video('b', null), outcome()]));
+    expect(issues.filter((i) => i.code === 'dead-end').map((i) => i.nodeId)).toEqual(['b']);
+  });
+
   it('allows a loop that has a way out', () => {
     const m = mod([question('hub', [['read', 'v', 0], ['done', 'end', 0]]), video('v', 'hub'), outcome()]);
     expect(codes(m)).toEqual([]);
@@ -42,6 +47,11 @@ describe('publishing checks', () => {
     expect(codes(m)).toEqual(['missing-video', 'no-captions']);
     expect(blockersFor(validate(m), 'reviewed')).toHaveLength(0);
     expect(blockersFor(validate(m), 'published')).toHaveLength(2);
+  });
+
+  it('counts every gap, not every field', () => {
+    const script = '[CLINICIAN TO COMPLETE: a] and [CLINICIAN TO COMPLETE: b]';
+    expect(validate(mod([video('a', 'end', { script }), outcome()]))[0].message).toMatch(/^2 gaps/);
   });
 
   it('finds clinical gaps anywhere, including urgent-care advice', () => {
