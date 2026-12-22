@@ -13,9 +13,10 @@
     "intro": "At any age, this is an emergency if any of these is true:",
     "signs": [
       "The lump is hard",
-      "The lump is tender",
+      "The lump is tender, unless the pain is mild and the lump goes back in",
       "The lump is discoloured",
       "The lump won’t go back in",
+      "Your child has severe pain, because it could be something else that is serious",
       "Your child is vomiting",
       "Your child has a swollen belly"
     ],
@@ -113,7 +114,7 @@
       "id": "pain",
       "type": "info",
       "title": "Pain that comes and goes, any age",
-      "body": "Arrange a review with a surgeon. Repair can be offered at any age.\n\n[CLINICIAN TO COMPLETE: how soon the review should happen]\n\nSome signs need emergency care, not an appointment:\n- The lump is hard\n- The lump is tender\n- The lump is discoloured\n- The lump won’t go back in\n- Your child is vomiting\n- Your child has a swollen belly\n\nIf any of these is true: go to the emergency department now. Don’t wait for an appointment.",
+      "body": "If the pain is mild and the lump goes back in, arrange an appointment with a surgeon. Repair can be offered at any age.\n\n[CLINICIAN TO COMPLETE: how parents can tell mild pain from severe pain]\n\n[CLINICIAN TO COMPLETE: how soon the review should happen]\n\nSome signs need emergency care, not an appointment:\n- The lump is hard\n- The lump is tender, unless the pain is mild and the lump goes back in\n- The lump is discoloured\n- The lump won’t go back in\n- Your child has severe pain, because it could be something else that is serious\n- Your child is vomiting\n- Your child has a swollen belly\n\nIf any of these is true: go to the emergency department now. Don’t wait for an appointment.",
       "next": "choose"
     },
     {

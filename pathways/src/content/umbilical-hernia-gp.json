@@ -28,14 +28,14 @@
       "id": "flags",
       "type": "info",
       "title": "Red flags",
-      "body": "Emergency at any age if the lump is:\n- Hard\n- Tender\n- Discoloured\n- Irreducible (won’t go back in)\n\nOr if the child has:\n- Vomiting\n- A swollen belly\n\nSend the child to the emergency department now. Don’t wait for an appointment.\n\n[CLINICIAN TO COMPLETE: what to do while transfer is arranged]",
+      "body": "Emergency at any age if the lump is:\n- Hard\n- Tender, unless the pain is mild and the lump goes back in\n- Discoloured\n- Irreducible (won’t go back in)\n\nOr if the child has:\n- Severe pain, because it could be something else that is serious\n- Vomiting\n- A swollen belly\n\nSend the child to the emergency department now. Don’t wait for an appointment.\n\n[CLINICIAN TO COMPLETE: what to do while transfer is arranged]",
       "next": "refer"
     },
     {
       "id": "refer",
       "type": "info",
       "title": "When to refer",
-      "body": "No pain, under 4 years\n- Watch and wait.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency, and when to review]\n\nNo pain, 4 to 5 years, still present\n- Repair is optional and the family’s choice. Not having surgery is a valid outcome.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nNo pain, older than 5 years\n- Repair can be offered if the family has concerns. The surgeon goes through the benefits and risks with them.\n- If the family has no concerns: [CLINICIAN TO COMPLETE: plan, including any follow-up]\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nPain that comes and goes, any age\n- Arrange surgical review. Repair can be offered at any age.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nEmergency signs, any age\n- Referral urgency: emergency department now.\n\nLarge defects and associated conditions\n- [CLINICIAN TO COMPLETE: position and referral urgency]",
+      "body": "No pain, under 4 years\n- Watch and wait.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency, and when to review]\n\nNo pain, 4 to 5 years, still present\n- Repair is optional and the family’s choice. Not having surgery is a valid outcome.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nNo pain, older than 5 years\n- Repair can be offered if the family has concerns. The surgeon goes through the benefits and risks with them.\n- If the family has no concerns: [CLINICIAN TO COMPLETE: plan, including any follow-up]\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nPain that comes and goes, any age\n- Mild pain, and the lump goes back in: arrange surgical review. Repair can be offered at any age.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nEmergency signs, any age\n- Referral urgency: emergency department now.\n\nLarge defects and associated conditions\n- [CLINICIAN TO COMPLETE: position and referral urgency]",
       "next": "counsel"
     },
     {
@@ -94,7 +94,7 @@
       "type": "question",
       "title": "Quiz: case 2",
       "topic": "Pain that comes and goes",
-      "prompt": "A 2-year-old has an umbilical hernia with pain that comes and goes. The child is well now and has no emergency signs. What next?",
+      "prompt": "A 2-year-old has an umbilical hernia with mild pain that comes and goes. The lump goes back in. The child is well now and has no emergency signs. What next?",
       "options": [
         {
           "id": "a",
@@ -112,7 +112,7 @@
           "next": "q3",
           "score": 1,
           "tags": [],
-          "feedback": "Yes. Pain that comes and goes needs surgical review at any age, and repair can be offered at any age."
+          "feedback": "Yes. Mild pain with a lump that goes back in needs surgical review at any age, and repair can be offered at any age."
         },
         {
           "id": "c",
@@ -130,7 +130,7 @@
       "id": "r2",
       "type": "info",
       "title": "Recap: pain that comes and goes",
-      "body": "Pain changes the plan at any age. Arrange surgical review. Repair can be offered at any age.",
+      "body": "Pain changes the plan at any age. If it is mild and the lump goes back in, arrange surgical review. Repair can be offered at any age. If it is severe, send the child to the emergency department now, because it could be something else that is serious.",
       "next": "q3"
     },
     {
@@ -174,7 +174,7 @@
       "id": "r3",
       "type": "info",
       "title": "Recap: emergency signs",
-      "body": "A lump that is hard, tender, discoloured or won’t go back in is an emergency. So is vomiting or a swollen belly. The advice is the emergency department now, at any age.",
+      "body": "A lump that is hard, discoloured or won’t go back in is an emergency. So is a tender lump, unless the pain is mild and the lump goes back in. So is severe pain, vomiting or a swollen belly. The advice is the emergency department now, at any age.",
       "next": "q4"
     },
     {

@@ -48,10 +48,17 @@ describe('umbilical hernia clinical position', () => {
     expect(text('older')).toContain('If you have concerns about the hernia, repair can be offered');
     expect(text('older')).toContain('[CLINICIAN TO COMPLETE: what happens if the family has no concerns');
   });
-  it('lists all six emergency signs and the action', () => {
+  it('lists every emergency sign and the action', () => {
     const u = parent.urgentCare!;
-    for (const w of ['hard', 'tender', 'discoloured', 'go back in', 'vomiting', 'swollen belly']) expect(u.signs.join('|')).toContain(w);
+    for (const w of ['hard', 'tender', 'discoloured', 'won’t go back in', 'severe pain', 'vomiting', 'swollen belly']) expect(u.signs.join('|')).toContain(w);
     expect(u.action).toBe('Go to the emergency department now. Don’t wait for an appointment.');
+  });
+  it('separates mild pain from emergency pain, the same way on every screen', () => {
+    expect(text('pain')).toContain('If the pain is mild and the lump goes back in, arrange an appointment with a surgeon');
+    for (const sign of parent.urgentCare!.signs) expect(text('pain')).toContain(sign);
+    const gp = prose(byId('umbilical-hernia-gp')).join(' ');
+    expect(gp).toContain('Tender, unless the pain is mild and the lump goes back in');
+    expect(gp).toContain('Severe pain, because it could be something else that is serious');
   });
   it('follows the requested parent order', () => {
     const order = ['what'];
