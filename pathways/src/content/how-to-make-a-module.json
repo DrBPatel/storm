@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "id": "how-to-make-a-module",
+  "title": "How to make a module",
+  "topic": "Training for authors",
+  "audience": "student",
+  "goal": "Plan, build, check and publish a branching module without writing code.",
+  "provenance": "Written for this prototype. It contains no clinical content.",
+  "startId": "welcome",
+  "nodes": [
+    {
+      "id": "welcome",
+      "type": "video",
+      "title": "What you’ll make",
+      "script": "A module is a set of steps joined by links. This course is one: it runs on the same player your learners will use.\n\nYou’ll see how to plan a module, build it, check it and get it published.",
+      "next": "plan"
+    },
+    {
+      "id": "plan",
+      "type": "info",
+      "title": "Start with the ending",
+      "body": "Decide these before you write anything:\n- Audience: who is this for?\n- Goal: what should they be able to do afterwards?\n- Outcomes: what do they leave with?\n\nThe audience sets the ending:\n- Parents get next steps and questions to ask.\n- GPs get a score, a reflection and a completion record.\n- Trainees get case readiness and gaps.\n- Students get mastery and topics to review.",
+      "next": "q1"
+    },
+    {
+      "id": "q1",
+      "type": "question",
+      "title": "Check: planning",
+      "topic": "Planning",
+      "prompt": "You have an idea for a module. What do you decide first?",
+      "options": [
+        {
+          "id": "a",
+          "label": "The video scripts",
+          "next": "r1",
+          "score": 0,
+          "tags": [],
+          "feedback": "Scripts come last."
+        },
+        {
+          "id": "b",
+          "label": "The audience and the goal",
+          "next": "nodes",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. Everything else follows from these."
+        },
+        {
+          "id": "c",
+          "label": "How many branches to have",
+          "next": "r1",
+          "score": 0,
+          "tags": [],
+          "feedback": "Branches come after you know the ending."
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "info",
+      "title": "Recap: the order that works",
+      "body": "Work in this order: audience, goal, outcomes, branches, scripts. The guided wizard asks for them in the same order.",
+      "next": "nodes"
+    },
+    {
+      "id": "nodes",
+      "type": "info",
+      "title": "The building blocks",
+      "body": "- Video: a script, then a video and captions when they’re ready.\n- Question: answers that each lead somewhere.\n- Info: a page of text.\n- Compare options: benefits and risks side by side.\n- Checklist: statements to tick, such as what matters to you.\n- Outcome: an ending. Every path must reach one.",
+      "next": "demo"
+    },
+    {
+      "id": "demo",
+      "type": "riskBenefit",
+      "title": "Example: compare options",
+      "intro": "This is a made-up example about umbrellas, so you can see how the comparison looks. The numbers are not real.",
+      "options": [
+        {
+          "id": "u",
+          "name": "Take an umbrella",
+          "summary": "Carry it with you all day.",
+          "benefits": [
+            "You stay dry if it rains"
+          ],
+          "risks": [
+            "You might leave it on the bus"
+          ],
+          "likelihoods": [
+            {
+              "id": "u1",
+              "label": "Losing it",
+              "per100": 5,
+              "source": {
+                "citation": "Made-up teaching example. Not real data.",
+                "reviewDate": "2026-12-22"
+              }
+            }
+          ],
+          "ifWeWait": "You can buy one when it starts to rain.",
+          "source": {
+            "citation": "Made-up teaching example. Not real data.",
+            "reviewDate": "2026-12-22"
+          }
+        },
+        {
+          "id": "n",
+          "name": "Leave it at home",
+          "summary": "Travel without one.",
+          "benefits": [
+            "Your hands are free"
+          ],
+          "risks": [
+            "You might get wet"
+          ],
+          "likelihoods": [
+            {
+              "id": "n1",
+              "label": "Getting wet",
+              "per100": 20,
+              "source": {
+                "citation": "Made-up teaching example. Not real data.",
+                "reviewDate": "2026-12-22"
+              }
+            }
+          ],
+          "ifWeWait": "You can check the forecast again later.",
+          "source": {
+            "citation": "Made-up teaching example. Not real data.",
+            "reviewDate": "2026-12-22"
+          }
+        }
+      ],
+      "next": "q2"
+    },
+    {
+      "id": "q2",
+      "type": "question",
+      "title": "Check: comparing options",
+      "topic": "Comparing options fairly",
+      "prompt": "You want to include how often a complication happens. What must come with the number?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A source and a review date",
+          "next": "parents",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. Without both, the module can’t be published."
+        },
+        {
+          "id": "b",
+          "label": "Nothing, if you’re confident",
+          "next": "r2",
+          "score": 0,
+          "tags": [],
+          "feedback": "Confidence isn’t a source."
+        },
+        {
+          "id": "c",
+          "label": "A note that it’s approximate",
+          "next": "r2",
+          "score": 0,
+          "tags": [],
+          "feedback": "A note doesn’t tell readers where it came from."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "info",
+      "title": "Recap: figures",
+      "body": "Put every figure in a likelihood, with its source and the date you last checked it. Figures typed into ordinary text are flagged, because they carry no source.\n\nIf you don’t have the figure, leave it empty. Never guess.",
+      "next": "parents"
+    },
+    {
+      "id": "parents",
+      "type": "info",
+      "title": "Writing for parents",
+      "body": "Parents choose what to read. The module never works out what is wrong with a child.\n\n- Offer topics: “Read about pain”.\n- Don’t ask about symptoms: “Does your child have pain?”\n- Show options with equal weight. Don’t recommend one.\n- Fill in the urgent-care advice. It appears on every screen.",
+      "next": "q3"
+    },
+    {
+      "id": "q3",
+      "type": "question",
+      "title": "Check: parent choices",
+      "topic": "Writing for parents",
+      "prompt": "Which of these belongs in a parent module?",
+      "options": [
+        {
+          "id": "a",
+          "label": "“Is the lump painful?” Yes or no",
+          "next": "r3",
+          "score": 0,
+          "tags": [],
+          "feedback": "This asks about symptoms, so it starts to assess the child."
+        },
+        {
+          "id": "b",
+          "label": "“Which topic would you like to read about?”",
+          "next": "check",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. The parent stays in charge of what they read."
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "info",
+      "title": "Recap: topics, not symptoms",
+      "body": "If an answer would tell you something about the child’s health, rewrite it as a topic to read.",
+      "next": "check"
+    },
+    {
+      "id": "check",
+      "type": "info",
+      "title": "Check and publish",
+      "body": "The editor’s Checks tab lists what needs fixing:\n- Dead ends: a path that never reaches an outcome.\n- Unreachable nodes: nothing links to them.\n- Missing videos, scripts and captions.\n- Clinical gaps, and figures without a source.\n\nA module moves from draft, to clinician reviewed, to published. If you change the content after review, it goes back to draft.",
+      "next": "q4"
+    },
+    {
+      "id": "q4",
+      "type": "question",
+      "title": "Check: publishing",
+      "topic": "Checking and publishing",
+      "prompt": "A clinician has reviewed your module. You then reword one answer. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "label": "It stays reviewed, because the change is small",
+          "next": "r4",
+          "score": 0,
+          "tags": [],
+          "feedback": "Any change to content needs another review."
+        },
+        {
+          "id": "b",
+          "label": "It goes back to draft",
+          "next": "end",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. A review only covers the words the clinician saw."
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "info",
+      "title": "Recap: review covers exact words",
+      "body": "A review applies to the exact content the clinician read. Change the words and it returns to draft. Moving nodes around the map is fine.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "outcome",
+      "title": "You’re ready to build",
+      "summary": "Look over any topics to review, then make your first module.",
+      "sections": {
+        "review": [
+          {
+            "text": "Open Create and use the guided wizard to make a first draft."
+          },
+          {
+            "text": "Open one of the demo modules in the editor and follow its links."
+          },
+          {
+            "text": "Use Preview to play your module before you ask for a review."
+          }
+        ]
+      }
+    }
+  ]
+}

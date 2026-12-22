@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { BUILTINS, COURSE_ID } from '../src/content';
+import { AUDIENCES } from '../src/engine/audiences';
+import { linksOf } from '../src/engine/engine';
+import { figureProblem, prose, validate } from '../src/engine/validate';
+
+const byId = (id: string) => BUILTINS.find((m) => m.id === id)!;
+
+describe('built-in modules', () => {
+  it('has both demos in both versions, plus the course', () => {
+    expect(BUILTINS.map((m) => m.id).sort()).toEqual([
+      'antenatal-hydronephrosis-gp', 'antenatal-hydronephrosis-parent', COURSE_ID, 'umbilical-hernia-gp', 'umbilical-hernia-parent',
+    ]);
+  });
+
+  it.each(BUILTINS.map((m) => [m.id, m] as const))('%s is a draft with no structural faults', (_, m) => {
+    expect(m.status).toBe('draft');
+    const content = ['gap', 'no-source', 'figure', 'missing-video'];
+    expect(validate(m).filter((i) => !content.includes(i.code))).toEqual([]);
+  });
+
+  it('no clinical module carries a number for a likelihood', () => {
+    for (const m of BUILTINS.filter((x) => x.id !== COURSE_ID))
+      for (const n of m.nodes)
+        if (n.type === 'riskBenefit')
+          for (const f of n.options.flatMap((o) => o.likelihoods)) {
+            expect(f.per100).toBeNull();
+            expect(figureProblem(f)).not.toBeNull();
+          }
+  });
+
+  it('parent modules never score, tag or branch on symptoms', () => {
+    for (const m of BUILTINS.filter((x) => !AUDIENCES[x.audience].scored))
+      for (const n of m.nodes)
+        if (n.type === 'question') for (const o of n.options) expect([o.score, o.tags]).toEqual([0, []]);
+  });
+});
+
+describe('umbilical hernia clinical position', () => {
+  const parent = byId('umbilical-hernia-parent');
+  const text = (id: string) => prose(parent.nodes.find((n) => n.id === id)).join(' ');
+
+  it('leads with the main message', () => expect(text(parent.startId)).toMatch(/Most umbilical hernias don’t need surgery/));
+  it('states each group as supplied', () => {
+    expect(text('under4')).toContain('watch and wait');
+    expect(text('fourfive')).toContain('Not having surgery is a valid outcome');
+    expect(text('pain')).toContain('Repair can be offered at any age');
+    expect(text('older')).toContain('[CLINICIAN TO COMPLETE');
+  });
+  it('lists all six emergency signs and the action', () => {
+    const u = parent.urgentCare!;
+    for (const w of ['hard', 'tender', 'discoloured', 'go back in', 'vomiting', 'swollen belly']) expect(u.signs.join('|')).toContain(w);
+    expect(u.action).toBe('Go to the emergency department now. Don’t wait for an appointment.');
+  });
+  it('follows the requested parent order', () => {
+    const order = ['what'];
+    for (let id = 'what'; id !== 'end'; ) {
+      const node = parent.nodes.find((n) => n.id === id)!;
+      id = linksOf(node).at(-1)!.target!;
+      order.push(id);
+    }
+    expect(order).toEqual(['what', 'usual', 'urgent', 'choose', 'compare', 'operation', 'recovery', 'ask', 'matters', 'end']);
+  });
+});

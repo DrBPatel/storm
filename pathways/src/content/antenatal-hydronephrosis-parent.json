@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "id": "antenatal-hydronephrosis-parent",
+  "title": "Antenatal hydronephrosis: a guide for parents",
+  "topic": "Antenatal hydronephrosis",
+  "audience": "parent",
+  "goal": "Understand the scan finding, know what may come next and prepare questions for your team.",
+  "provenance": "No clinical position has been supplied for this topic. Every clinical statement is still a gap.",
+  "urgentCare": {
+    "heading": "If you are worried right now",
+    "intro": "Don’t use this guide to decide whether something is urgent. Get help now if:",
+    "signs": [
+      "You are worried about yourself, your pregnancy or your baby",
+      "[CLINICIAN TO COMPLETE: specific signs during pregnancy]",
+      "[CLINICIAN TO COMPLETE: specific signs after birth]"
+    ],
+    "action": "Contact your maternity unit or go to the emergency department. Don’t wait for an appointment."
+  },
+  "startId": "what",
+  "nodes": [
+    {
+      "id": "what",
+      "type": "video",
+      "title": "What the scan found",
+      "script": "You may have been told that your baby has antenatal hydronephrosis. It is normal to have questions, and this guide will help you prepare them.\n\n[CLINICIAN TO COMPLETE: plain-language description of antenatal hydronephrosis]\n\n[CLINICIAN TO COMPLETE: lead message for parents]",
+      "next": "choose"
+    },
+    {
+      "id": "choose",
+      "type": "question",
+      "title": "What would you like to read?",
+      "prompt": "Choose any section. You can come back and read the others.\n\nThis guide can’t tell you what the scan means for your baby. Your team can.",
+      "options": [
+        {
+          "id": "scan",
+          "label": "Understanding the scan report",
+          "next": "scan",
+          "score": 0,
+          "tags": []
+        },
+        {
+          "id": "preg",
+          "label": "What happens during pregnancy",
+          "next": "preg",
+          "score": 0,
+          "tags": []
+        },
+        {
+          "id": "birth",
+          "label": "What happens after birth",
+          "next": "birth",
+          "score": 0,
+          "tags": []
+        },
+        {
+          "id": "done",
+          "label": "I’ve finished reading",
+          "next": "ask",
+          "score": 0,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "type": "info",
+      "title": "Understanding the scan report",
+      "body": "[CLINICIAN TO COMPLETE: what the report may say, and what each term means]",
+      "next": "choose"
+    },
+    {
+      "id": "preg",
+      "type": "video",
+      "title": "What happens during pregnancy",
+      "script": "[CLINICIAN TO COMPLETE: follow-up during pregnancy, and who arranges it]",
+      "next": "choose"
+    },
+    {
+      "id": "birth",
+      "type": "video",
+      "title": "What happens after birth",
+      "script": "[CLINICIAN TO COMPLETE: checks and scans after birth, and their timing]\n\n[CLINICIAN TO COMPLETE: what the possible findings mean, and the options for each]",
+      "next": "choose"
+    },
+    {
+      "id": "ask",
+      "type": "checklist",
+      "title": "Questions for your team",
+      "prompt": "Tick any you want to ask. They will appear on your summary.",
+      "statements": [
+        "What did the scan show, in plain words?",
+        "What don’t we know yet?",
+        "What happens next, and when?",
+        "Does this change plans for the birth?",
+        "What will happen after our baby is born?",
+        "Who is our main contact?"
+      ],
+      "notePrompt": "Your own questions",
+      "next": "matters"
+    },
+    {
+      "id": "matters",
+      "type": "checklist",
+      "title": "What matters to you",
+      "prompt": "There are no right answers. Tick anything you want your team to know.",
+      "statements": [
+        "Knowing as much as possible now",
+        "Taking information one step at a time",
+        "Having someone with me at appointments",
+        "Having things written down",
+        "Knowing who to call"
+      ],
+      "notePrompt": "Anything else that matters to you",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "outcome",
+      "title": "Your summary for the consultation",
+      "summary": "This summary records what you read and what you want to talk about. It is not advice about your baby.",
+      "sections": {
+        "nextSteps": [
+          {
+            "text": "Print or save this summary and take it to your appointment."
+          },
+          {
+            "text": "Bring your scan report if you have a copy."
+          },
+          {
+            "text": "Go back and read any section you skipped."
+          }
+        ],
+        "questions": [
+          {
+            "text": "Which parts of this guide apply to my baby?"
+          },
+          {
+            "text": "Where can we read more that you trust?"
+          }
+        ]
+      }
+    }
+  ]
+}

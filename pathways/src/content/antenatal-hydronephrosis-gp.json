@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "id": "antenatal-hydronephrosis-gp",
+  "title": "Antenatal hydronephrosis: support and follow up",
+  "topic": "Antenatal hydronephrosis",
+  "audience": "gp",
+  "goal": "Interpret the report, coordinate follow-up and support the family.",
+  "provenance": "No clinical position has been supplied for this topic. Every clinical statement is still a gap. The quiz tests communication and safe handover only.",
+  "startId": "report",
+  "nodes": [
+    {
+      "id": "report",
+      "type": "video",
+      "title": "Reading the report",
+      "script": "[CLINICIAN TO COMPLETE: definition and grading of antenatal hydronephrosis]\n\n[CLINICIAN TO COMPLETE: what the GP should look for in the report]",
+      "next": "causes"
+    },
+    {
+      "id": "causes",
+      "type": "info",
+      "title": "Possible causes",
+      "body": "[CLINICIAN TO COMPLETE: causes, and the features that separate them]",
+      "next": "flags"
+    },
+    {
+      "id": "flags",
+      "type": "info",
+      "title": "Red flags",
+      "body": "[CLINICIAN TO COMPLETE: findings that need urgent discussion, and with whom]",
+      "next": "follow"
+    },
+    {
+      "id": "follow",
+      "type": "info",
+      "title": "Follow-up and referral",
+      "body": "Before birth\n- [CLINICIAN TO COMPLETE: imaging schedule and referral criteria]\n\nAfter birth\n- [CLINICIAN TO COMPLETE: imaging schedule, medicines and referral criteria]",
+      "next": "counsel"
+    },
+    {
+      "id": "counsel",
+      "type": "video",
+      "title": "Talking with parents",
+      "script": "Start with what the family already knows. Say clearly what is known, what isn’t, and who will answer the open questions.\n\n[CLINICIAN TO COMPLETE: key messages about this condition]",
+      "next": "q1"
+    },
+    {
+      "id": "q1",
+      "type": "question",
+      "title": "Quiz: an open question",
+      "topic": "Communicating uncertainty",
+      "prompt": "A parent asks what the scan means for their baby. The report doesn’t answer it. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "label": "“I’m sure it will be fine.”",
+          "next": "r1",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "This closes the conversation, and the report doesn’t support it."
+        },
+        {
+          "id": "b",
+          "label": "“Here is what we know, here is what we don’t, and here is who can answer that.”",
+          "next": "q2",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. This is honest and gives the family a next step."
+        },
+        {
+          "id": "c",
+          "label": "“You’ll need to ask someone else.”",
+          "next": "r1",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "This leaves the family without a plan."
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "info",
+      "title": "Recap: talking about uncertainty",
+      "body": "Separate what is known from what isn’t. Name the person who will answer the open question, and say when the family can expect to hear.",
+      "next": "q2"
+    },
+    {
+      "id": "q2",
+      "type": "question",
+      "title": "Quiz: closing the loop",
+      "topic": "Safe follow-up",
+      "prompt": "You aren’t sure whether follow-up has been arranged. What is the safest next step?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Assume the hospital has arranged it",
+          "next": "r2",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "An assumption here can mean nobody follows up."
+        },
+        {
+          "id": "b",
+          "label": "Check who is responsible, and tell the family",
+          "next": "end",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. Everyone then knows who is doing what."
+        },
+        {
+          "id": "c",
+          "label": "Ask the family to call you if they hear nothing",
+          "next": "r2",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "This puts the whole safety net on the family."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "info",
+      "title": "Recap: closing the loop",
+      "body": "Confirm who is responsible for follow-up, record it, and make sure the family knows who to contact.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "outcome",
+      "title": "Your result and reflection",
+      "summary": "Check your score, then write a short reflection. Don’t include details that could identify a patient.",
+      "sections": {
+        "reflection": [
+          {
+            "text": "How will you explain an uncertain scan finding next time?"
+          },
+          {
+            "text": "How does your practice make sure follow-up isn’t missed?"
+          },
+          {
+            "text": "What do you still want to find out?"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "id": "umbilical-hernia-parent",
+  "title": "Umbilical hernia: a guide for parents",
+  "topic": "Paediatric umbilical hernia",
+  "audience": "parent",
+  "goal": "Understand umbilical hernias, compare the options and prepare for the consultation.",
+  "provenance": "Clinical position: A/Prof Patel. DRAFT until he approves it. Anything marked as a gap has not been written yet.",
+  "urgentCare": {
+    "heading": "When to go to the emergency department",
+    "intro": "At any age, this is an emergency if any of these is true:",
+    "signs": [
+      "The lump is hard",
+      "The lump is tender",
+      "The lump is discoloured",
+      "The lump won’t go back in",
+      "Your child is vomiting",
+      "Your child has a swollen belly"
+    ],
+    "action": "Go to the emergency department now. Don’t wait for an appointment."
+  },
+  "startId": "what",
+  "nodes": [
+    {
+      "id": "what",
+      "type": "video",
+      "title": "What an umbilical hernia is",
+      "script": "Most umbilical hernias don’t need surgery. That is the most important thing to take from this guide.\n\n[CLINICIAN TO COMPLETE: plain-language description of an umbilical hernia and what parents may notice]",
+      "next": "usual"
+    },
+    {
+      "id": "usual",
+      "type": "video",
+      "title": "What usually happens",
+      "script": "Most umbilical hernias don’t need surgery.\n\n[CLINICIAN TO COMPLETE: what usually happens over time, and the source]",
+      "next": "urgent"
+    },
+    {
+      "id": "urgent",
+      "type": "info",
+      "title": "When to seek urgent care",
+      "body": "",
+      "urgent": true,
+      "next": "choose"
+    },
+    {
+      "id": "choose",
+      "type": "question",
+      "title": "Watch and wait, or repair?",
+      "prompt": "Choose what you would like to read. You can come back and read as many sections as you want.\n\nThis guide can’t tell you which section fits your child. If you’re not sure, ask your doctor.",
+      "options": [
+        {
+          "id": "u4",
+          "label": "No pain, under 4 years",
+          "next": "under4",
+          "score": 0,
+          "tags": []
+        },
+        {
+          "id": "f5",
+          "label": "No pain, 4 to 5 years",
+          "next": "fourfive",
+          "score": 0,
+          "tags": []
+        },
+        {
+          "id": "o5",
+          "label": "No pain, older than 5 years",
+          "next": "older",
+          "score": 0,
+          "tags": []
+        },
+        {
+          "id": "pain",
+          "label": "Pain that comes and goes, any age",
+          "next": "pain",
+          "score": 0,
+          "tags": []
+        },
+        {
+          "id": "cmp",
+          "label": "Compare watch and wait with repair",
+          "next": "compare",
+          "score": 0,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "under4",
+      "type": "info",
+      "title": "No pain, under 4 years",
+      "body": "The approach for this group is to watch and wait.\n\n[CLINICIAN TO COMPLETE: what watching involves, who checks the hernia and how often]",
+      "next": "choose"
+    },
+    {
+      "id": "fourfive",
+      "type": "info",
+      "title": "No pain, 4 to 5 years",
+      "body": "If the hernia is still there at this age and there is no pain, repair is optional. It is the family’s choice.\n\nNot having surgery is a valid outcome.\n\n[CLINICIAN TO COMPLETE: anything else families should weigh up at this age]",
+      "next": "choose"
+    },
+    {
+      "id": "older",
+      "type": "info",
+      "title": "No pain, older than 5 years",
+      "body": "[CLINICIAN TO COMPLETE: position for children older than 5 with no pain. The draft position does not cover this group]\n\nAsk your doctor about this at your appointment.",
+      "next": "choose"
+    },
+    {
+      "id": "pain",
+      "type": "info",
+      "title": "Pain that comes and goes, any age",
+      "body": "Arrange a review with a surgeon. Repair can be offered at any age.\n\n[CLINICIAN TO COMPLETE: how soon the review should happen]\n\nSome signs need emergency care, not an appointment:\n- The lump is hard\n- The lump is tender\n- The lump is discoloured\n- The lump won’t go back in\n- Your child is vomiting\n- Your child has a swollen belly\n\nIf any of these is true: go to the emergency department now. Don’t wait for an appointment.",
+      "next": "choose"
+    },
+    {
+      "id": "compare",
+      "type": "riskBenefit",
+      "title": "Compare the options",
+      "intro": "Both options are shown in the same way. The order doesn’t mean one is better.",
+      "options": [
+        {
+          "id": "wait",
+          "name": "Watch and wait",
+          "summary": "No operation for now. [CLINICIAN TO COMPLETE: what this involves for the family]",
+          "benefits": [
+            "[CLINICIAN TO COMPLETE: benefits]"
+          ],
+          "risks": [
+            "[CLINICIAN TO COMPLETE: risks]"
+          ],
+          "likelihoods": [
+            {
+              "id": "w1",
+              "label": "The hernia closing without an operation",
+              "per100": null,
+              "source": {
+                "citation": "",
+                "reviewDate": ""
+              }
+            },
+            {
+              "id": "w2",
+              "label": "Needing emergency care while waiting",
+              "per100": null,
+              "source": {
+                "citation": "",
+                "reviewDate": ""
+              }
+            }
+          ],
+          "ifWeWait": "[CLINICIAN TO COMPLETE: what may change over time]",
+          "source": {
+            "citation": "",
+            "reviewDate": ""
+          }
+        },
+        {
+          "id": "repair",
+          "name": "Repair",
+          "summary": "An operation to close the hernia. [CLINICIAN TO COMPLETE: what this involves for the family]",
+          "benefits": [
+            "[CLINICIAN TO COMPLETE: benefits]"
+          ],
+          "risks": [
+            "[CLINICIAN TO COMPLETE: risks]"
+          ],
+          "likelihoods": [
+            {
+              "id": "r1",
+              "label": "The hernia coming back after repair",
+              "per100": null,
+              "source": {
+                "citation": "",
+                "reviewDate": ""
+              }
+            },
+            {
+              "id": "r2",
+              "label": "A complication after the operation",
+              "per100": null,
+              "source": {
+                "citation": "",
+                "reviewDate": ""
+              }
+            }
+          ],
+          "ifWeWait": "[CLINICIAN TO COMPLETE: what happens if repair is delayed]",
+          "source": {
+            "citation": "",
+            "reviewDate": ""
+          }
+        }
+      ],
+      "next": "operation"
+    },
+    {
+      "id": "operation",
+      "type": "video",
+      "title": "The operation and anaesthetic",
+      "script": "This section is for families who want to know what repair involves. Watching it doesn’t commit you to anything.\n\n[CLINICIAN TO COMPLETE: what happens before, during and straight after the operation]\n\n[CLINICIAN TO COMPLETE: type of anaesthetic, its risks, and who parents can ask about it]",
+      "next": "recovery"
+    },
+    {
+      "id": "recovery",
+      "type": "video",
+      "title": "Recovery",
+      "script": "[CLINICIAN TO COMPLETE: pain relief, wound care, and return to school, sport and swimming]\n\n[CLINICIAN TO COMPLETE: what to watch for after the operation, and who to call]",
+      "next": "ask"
+    },
+    {
+      "id": "ask",
+      "type": "checklist",
+      "title": "Questions for the surgeon",
+      "prompt": "Tick any you want to ask. They will appear on your summary.",
+      "statements": [
+        "What are the options for my child, including not having surgery?",
+        "What happens if we wait?",
+        "What are the risks of the operation?",
+        "What are the risks of the anaesthetic?",
+        "Who will do the operation and give the anaesthetic?",
+        "What will recovery look like?",
+        "What changes should make us come back sooner?"
+      ],
+      "notePrompt": "Your own questions",
+      "next": "matters"
+    },
+    {
+      "id": "matters",
+      "type": "checklist",
+      "title": "What matters to you",
+      "prompt": "There are no right answers. Tick anything that matters to your family, so you can talk about it with the surgeon.",
+      "statements": [
+        "Avoiding an operation if we can",
+        "Not having to keep watching the lump",
+        "Having more time to decide",
+        "Making a decision soon",
+        "How my child feels about the lump",
+        "Feeling comfortable about the anaesthetic",
+        "Time away from school, childcare or work"
+      ],
+      "notePrompt": "Anything else that matters to you",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "outcome",
+      "title": "Your summary for the consultation",
+      "summary": "Most umbilical hernias don’t need surgery. This summary records what you read and what you want to talk about. It is not advice about your child.",
+      "sections": {
+        "nextSteps": [
+          {
+            "text": "Print or save this summary and take it to your appointment."
+          },
+          {
+            "text": "Go back and read any section you skipped."
+          },
+          {
+            "text": "Keep the urgent-care advice where you can find it."
+          }
+        ],
+        "questions": [
+          {
+            "text": "Which parts of this guide apply to my child?"
+          },
+          {
+            "text": "Who do we call if something changes before our next appointment?"
+          }
+        ]
+      }
+    }
+  ]
+}

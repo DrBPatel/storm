@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "id": "umbilical-hernia-gp",
+  "title": "Umbilical hernia: assess, refer and counsel",
+  "topic": "Paediatric umbilical hernia",
+  "audience": "gp",
+  "goal": "Assess a child with an umbilical hernia, choose the right referral and counsel the family.",
+  "provenance": "Clinical position: A/Prof Patel. DRAFT until he approves it. Anything marked as a gap has not been written yet.",
+  "startId": "assess",
+  "nodes": [
+    {
+      "id": "assess",
+      "type": "video",
+      "title": "Assessment",
+      "script": "Most umbilical hernias don’t need surgery. The assessment sorts children by age, pain and emergency signs.\n\n[CLINICIAN TO COMPLETE: history and examination steps]\n\n[CLINICIAN TO COMPLETE: large defects: how to define and manage them]\n\n[CLINICIAN TO COMPLETE: associated conditions to look for]",
+      "next": "diff"
+    },
+    {
+      "id": "diff",
+      "type": "info",
+      "title": "Differentials",
+      "body": "[CLINICIAN TO COMPLETE: differential diagnoses, and the features that separate them]",
+      "next": "flags"
+    },
+    {
+      "id": "flags",
+      "type": "info",
+      "title": "Red flags",
+      "body": "Emergency at any age if the lump is:\n- Hard\n- Tender\n- Discoloured\n- Irreducible (won’t go back in)\n\nOr if the child has:\n- Vomiting\n- A swollen belly\n\nSend the child to the emergency department now. Don’t wait for an appointment.\n\n[CLINICIAN TO COMPLETE: what to do while transfer is arranged]",
+      "next": "refer"
+    },
+    {
+      "id": "refer",
+      "type": "info",
+      "title": "When to refer",
+      "body": "No pain, under 4 years\n- Watch and wait.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency, and when to review]\n\nNo pain, 4 to 5 years, still present\n- Repair is optional and the family’s choice. Not having surgery is a valid outcome.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nNo pain, older than 5 years\n- [CLINICIAN TO COMPLETE: position and referral urgency. The draft position does not cover this group]\n\nPain that comes and goes, any age\n- Arrange surgical review. Repair can be offered at any age.\n- Referral urgency: [CLINICIAN TO COMPLETE: urgency]\n\nEmergency signs, any age\n- Referral urgency: emergency department now.\n\nLarge defects and associated conditions\n- [CLINICIAN TO COMPLETE: position and referral urgency]",
+      "next": "counsel"
+    },
+    {
+      "id": "counsel",
+      "type": "video",
+      "title": "Counselling parents",
+      "script": "Lead with the main message: most umbilical hernias don’t need surgery.\n\nPresent the options side by side, with equal weight. Not having surgery is a valid outcome.\n\nMake sure the family knows the emergency signs before they leave.\n\n[CLINICIAN TO COMPLETE: wording A/Prof Patel recommends for common parent worries]",
+      "next": "q1"
+    },
+    {
+      "id": "q1",
+      "type": "question",
+      "title": "Quiz: case 1",
+      "topic": "Watch and wait",
+      "prompt": "A 3-year-old has an umbilical hernia. There is no pain and there are no emergency signs. Which plan fits the position?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Watch and wait",
+          "next": "q2",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. With no pain and under 4 years, the position is to watch and wait."
+        },
+        {
+          "id": "b",
+          "label": "Tell the family it needs repair now",
+          "next": "r1",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "Not this one. Let’s look at the position again."
+        },
+        {
+          "id": "c",
+          "label": "Send to the emergency department",
+          "next": "r1",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "Not this one. There are no emergency signs here."
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "info",
+      "title": "Recap: no pain, under 4",
+      "body": "Most umbilical hernias don’t need surgery. For a child under 4 with no pain, the position is to watch and wait. Make sure the family knows the emergency signs.",
+      "next": "q2"
+    },
+    {
+      "id": "q2",
+      "type": "question",
+      "title": "Quiz: case 2",
+      "topic": "Pain that comes and goes",
+      "prompt": "A 2-year-old has an umbilical hernia with pain that comes and goes. The child is well now and has no emergency signs. What next?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Watch and wait, because the child is under 4",
+          "next": "r2",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "Not this one. The under-4 advice is for children with no pain."
+        },
+        {
+          "id": "b",
+          "label": "Arrange surgical review",
+          "next": "q3",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. Pain that comes and goes needs surgical review at any age, and repair can be offered at any age."
+        },
+        {
+          "id": "c",
+          "label": "Wait until the child turns 4, then refer",
+          "next": "r2",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "Not this one. Age doesn’t delay review when there is pain."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "info",
+      "title": "Recap: pain that comes and goes",
+      "body": "Pain changes the plan at any age. Arrange surgical review. Repair can be offered at any age.",
+      "next": "q3"
+    },
+    {
+      "id": "q3",
+      "type": "question",
+      "title": "Quiz: case 3",
+      "topic": "Emergency signs",
+      "prompt": "A parent calls. Their child’s hernia is hard and tender and won’t go back in. What do you advise?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Book the next available appointment",
+          "next": "r3",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "Not this one. This can’t wait for an appointment."
+        },
+        {
+          "id": "b",
+          "label": "Go to the emergency department now",
+          "next": "q4",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. Any one of these signs is an emergency, at any age."
+        },
+        {
+          "id": "c",
+          "label": "Make a routine surgical referral",
+          "next": "r3",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "Not this one. This can’t wait for a referral."
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "info",
+      "title": "Recap: emergency signs",
+      "body": "A lump that is hard, tender, discoloured or won’t go back in is an emergency. So is vomiting or a swollen belly. The advice is the emergency department now, at any age.",
+      "next": "q4"
+    },
+    {
+      "id": "q4",
+      "type": "question",
+      "title": "Quiz: case 4",
+      "topic": "Family choice",
+      "prompt": "A 4-year-old still has an umbilical hernia, with no pain. The parents would rather not have surgery. How do you respond?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Explain that repair is optional, and that not having surgery is a valid outcome",
+          "next": "end",
+          "score": 1,
+          "tags": [],
+          "feedback": "Yes. At this age, with no pain, repair is the family’s choice."
+        },
+        {
+          "id": "b",
+          "label": "Explain that repair is needed because the child is now 4",
+          "next": "r4",
+          "score": 0,
+          "tags": [
+            "recap"
+          ],
+          "feedback": "Not this one. Repair is optional here."
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "info",
+      "title": "Recap: family choice",
+      "body": "With no pain at 4 to 5 years, repair is optional and the family’s choice. Not having surgery is a valid outcome.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "outcome",
+      "title": "Your result and reflection",
+      "summary": "Check your score, then write a short reflection. Don’t include details that could identify a patient.",
+      "sections": {
+        "reflection": [
+          {
+            "text": "What will you do differently the next time you see a child with an umbilical hernia?"
+          },
+          {
+            "text": "How will you explain to a family that not having surgery is a valid outcome?"
+          },
+          {
+            "text": "What do you still want to find out?"
+          }
+        ]
+      }
+    }
+  ]
+}
