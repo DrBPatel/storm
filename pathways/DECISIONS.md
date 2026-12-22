@@ -5,7 +5,7 @@
 These block review. The app marks each one as a gap.
 
 1. **No pain, older than 5 years.** Answered by A/Prof Patel, still DRAFT: repair if the family has concerns, after going through benefits and risks. Still a gap: the plan if they have no concerns, and referral urgency.
-2. **Sore lumps.** Answered by A/Prof Patel, still DRAFT: stuck and sore, emergency department. Mild pain and it goes back in, surgical appointment. Severe pain, emergency department, because it could be something else that is serious. This narrows the original "tender" sign. A lump that won't go back in stays an emergency even if it isn't sore, as first supplied. Still a gap: how parents tell mild from severe.
+2. **Sore lumps.** Answered by A/Prof Patel, still DRAFT: stuck and sore, emergency department. Mild pain and it goes back in, surgical appointment. Severe pain, emergency department, because it could be something else that is serious. This narrows the original "tender" sign. A lump that won't go back in stays an emergency even if it isn't sore, as first supplied. Telling mild from severe, also answered: parents know their child. Severe pain, inconsolable despite the usual calming, or a worried parent means the emergency department. I treated these as any one, not all three, because that is the safer reading.
 3. **Does "4 to 5 years" include a child aged 5 and 11 months?**
 4. **Referral urgency.** Only the emergency group has one. The other groups are gaps.
 5. **Large defects and associated conditions.** Gaps, as instructed.
