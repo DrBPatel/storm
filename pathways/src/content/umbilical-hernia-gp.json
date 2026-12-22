@@ -42,7 +42,7 @@
       "id": "counsel",
       "type": "video",
       "title": "Counselling parents",
-      "script": "Lead with the main message: most umbilical hernias don’t need surgery.\n\nPresent the options side by side, with equal weight. Not having surgery is a valid outcome.\n\nMake sure the family knows the emergency signs before they leave. Tell parents that they know their child. If the child seems to be in severe pain, is inconsolable, or they are worried that the pain is severe, they should go to the emergency department.\n\n[CLINICIAN TO COMPLETE: wording A/Prof Patel recommends for common parent worries]",
+      "script": "Lead with the main message: most umbilical hernias don’t need surgery.\n\nPresent the options side by side, with equal weight. Not having surgery is a valid outcome.\n\nMake sure the family knows the emergency signs before they leave. Tell parents that they know their child. If the child seems to be in severe pain, is inconsolable, or they are worried that the pain is severe, they should go to the emergency department.\n\nFor help while waiting for a surgical appointment, the usual order is GP, urgent care clinic, then emergency department. Emergency signs skip straight to the emergency department. Families can also ring other surgeons to ask for an earlier appointment.\n\n[CLINICIAN TO COMPLETE: wording A/Prof Patel recommends for common parent worries]",
       "next": "q1"
     },
     {

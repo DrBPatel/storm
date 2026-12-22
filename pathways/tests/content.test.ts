@@ -53,6 +53,9 @@ describe('umbilical hernia clinical position', () => {
     for (const w of ['hard', 'tender', 'discoloured', 'won’t go back in', 'severe pain', 'inconsolable', 'worried', 'vomiting', 'swollen belly']) expect(u.signs.join('|')).toContain(w);
     expect(u.action).toBe('Go to the emergency department now. Don’t wait for an appointment.');
   });
+  it('gives the waiting steps in order, and sends emergency signs past them', () => {
+    expect(text('pain')).toMatch(/Your GP\n- An urgent care clinic\n- The emergency department[\s\S]*skip these steps and go straight to the emergency department:\n- The lump is hard/);
+  });
   it('separates mild pain from emergency pain, the same way on every screen', () => {
     expect(text('pain')).toContain('If the pain is mild and the lump goes back in, arrange an appointment with a surgeon');
     for (const sign of parent.urgentCare!.signs) expect(text('pain')).toContain(sign);
