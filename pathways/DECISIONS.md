@@ -4,7 +4,7 @@
 
 These block review. The app marks each one as a gap.
 
-1. **No pain, older than 5 years.** The draft position covers under 4, and 4 to 5. It says nothing about older children. Both versions show a gap.
+1. **No pain, older than 5 years.** Answered by A/Prof Patel, still DRAFT: repair if the family has concerns, after going through benefits and risks. Still a gap: the plan if they have no concerns, and referral urgency.
 2. **"Tender" (emergency) and "pain that comes and goes" (surgical review) could be confused.** A parent may not know which applies if the lump is sore today. The pain page repeats the emergency signs. Is there clearer wording?
 3. **Does "4 to 5 years" include a child aged 5 and 11 months?**
 4. **Referral urgency.** Only the emergency group has one. The other groups are gaps.

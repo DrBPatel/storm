@@ -45,7 +45,8 @@ describe('umbilical hernia clinical position', () => {
     expect(text('under4')).toContain('watch and wait');
     expect(text('fourfive')).toContain('Not having surgery is a valid outcome');
     expect(text('pain')).toContain('Repair can be offered at any age');
-    expect(text('older')).toContain('[CLINICIAN TO COMPLETE');
+    expect(text('older')).toContain('If you have concerns about the hernia, repair can be offered');
+    expect(text('older')).toContain('[CLINICIAN TO COMPLETE: what happens if the family has no concerns');
   });
   it('lists all six emergency signs and the action', () => {
     const u = parent.urgentCare!;

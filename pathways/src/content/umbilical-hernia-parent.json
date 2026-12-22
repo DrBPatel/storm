@@ -106,7 +106,7 @@
       "id": "older",
       "type": "info",
       "title": "No pain, older than 5 years",
-      "body": "[CLINICIAN TO COMPLETE: position for children older than 5 with no pain. The draft position does not cover this group]\n\nAsk your doctor about this at your appointment.",
+      "body": "If you have concerns about the hernia, repair can be offered. The surgeon can go through the benefits and risks with you, to help you decide.\n\n[CLINICIAN TO COMPLETE: what happens if the family has no concerns, including any follow-up]",
       "next": "choose"
     },
     {
