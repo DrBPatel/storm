@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { go } from '../App';
+import { go, linkTo } from '../App';
 import { AUDIENCES, AUDIENCE_IDS } from '../engine/audiences';
 import { putModule } from '../store';
 import { TopBar } from '../ui/TopBar';
@@ -44,7 +44,7 @@ export function Wizard() {
     if (step < STEPS.length - 1) return setStep(step + 1);
     const m = buildFromPlan(p);
     putModule(m);
-    go(`/edit/${m.id}`);
+    go(linkTo('edit', m.id));
   };
   const setBranch = (i: number, patch: Partial<WizardPlan['branches'][number]>) =>
     set({ branches: p.branches.map((b, j) => (j === i ? { ...b, ...patch } : b)) });
@@ -154,7 +154,7 @@ export function Wizard() {
 
           {error && <p className="notice notice-bad" role="alert">{error}</p>}
           <div className="row wizard-nav">
-            {step > 0 ? <button type="button" className="btn" onClick={() => { setError(null); setStep(step - 1); }}>Back</button> : <a className="btn" href="#/create">Cancel</a>}
+            {step > 0 ? <button type="button" className="btn" onClick={() => { setError(null); setStep(step - 1); }}>Back</button> : <a className="btn" href="#create">Cancel</a>}
             <button type="submit" className="btn btn-primary">{step === STEPS.length - 1 ? 'Create draft' : 'Continue'}</button>
           </div>
         </form>

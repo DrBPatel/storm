@@ -6,6 +6,11 @@ import './styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { isHosted } from './host';
+import { connect } from './store';
+
+// Hosted pages load saved modules first, so nobody edits an old copy.
+if (isHosted) await connect();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

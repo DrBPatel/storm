@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { go } from '../App';
+import { go, linkTo } from '../App';
 import { COURSE_ID } from '../content';
 import { AUDIENCES } from '../engine/audiences';
 import { importModule } from '../engine/io';
@@ -22,7 +22,7 @@ export function ImportButton({ onError }: { onError: (e: string | null) => void 
           input.value = '';
           if (!r.ok) return onError(`Couldn’t import ${file.name}. ${r.error}`);
           onError(null);
-          go(`/edit/${encodeURIComponent(addModule(r.module).id)}`);
+          go(linkTo('edit', addModule(r.module).id));
         }}
       />
     </label>
@@ -32,6 +32,7 @@ export function ImportButton({ onError }: { onError: (e: string | null) => void 
 export function Create() {
   const { modules } = useStore();
   const [error, setError] = useState<string | null>(null);
+  const [asking, setAsking] = useState<string | null>(null);
   return (
     <>
       <TopBar current="create" />
@@ -39,11 +40,11 @@ export function Create() {
         <h1>Create a module</h1>
         <p className="lead">The guided wizard builds a first draft. You can change everything in the editor afterwards.</p>
         <div className="row">
-          <a className="btn btn-primary" href="#/wizard">Start the wizard</a>
+          <a className="btn btn-primary" href="#wizard">Start the wizard</a>
           <ImportButton onError={setError} />
         </div>
         {error && <p className="notice notice-bad" role="alert">{error}</p>}
-        <p>New to this? <a href={`#/play/${COURSE_ID}`}>Take the short course</a>.</p>
+        <p>New to this? <a href={linkTo('play', COURSE_ID)}>Take the short course</a>.</p>
         <h2>Edit a module</h2>
         <ul className="module-list">
           {modules.map((m) => {
@@ -52,22 +53,24 @@ export function Create() {
             return (
               <li key={m.id} className="module-row">
                 <div>
-                  <h3><a href={`#/edit/${encodeURIComponent(m.id)}`}>{m.title || 'Untitled module'}</a></h3>
+                  <h3><a href={linkTo('edit', m.id)}>{m.title || 'Untitled module'}</a></h3>
                   <p className="meta">
                     <span className="chip">{AUDIENCES[m.audience].label}</span> <StatusChip status={m.status} />{' '}
                     {n > 0 && `${n} to fix before publishing`}
                   </p>
                 </div>
                 {removable && (
-                  <button
-                    type="button" className="btn"
-                    onClick={() => {
-                      const ask = isBuiltin(m.id) ? `Undo all your changes to “${m.title}”?` : `Delete “${m.title}”? This can’t be undone.`;
-                      if (window.confirm(ask)) removeModule(m.id);
-                    }}
-                  >
-                    {isBuiltin(m.id) ? 'Reset' : 'Delete'}
-                  </button>
+                  asking === m.id ? (
+                    <div role="group" aria-label={`Confirm for ${m.title}`}>
+                      <p>{isBuiltin(m.id) ? 'Undo all your changes?' : 'Delete this module? This can’t be undone.'}</p>
+                      <div className="row">
+                        <button type="button" className="btn" autoFocus onClick={() => setAsking(null)}>Keep it</button>
+                        <button type="button" className="btn btn-urgent" onClick={() => { setAsking(null); removeModule(m.id); }}>{isBuiltin(m.id) ? 'Undo changes' : 'Delete it'}</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" className="btn" aria-label={`${isBuiltin(m.id) ? 'Reset' : 'Delete'} ${m.title}`} onClick={() => setAsking(m.id)}>{isBuiltin(m.id) ? 'Reset' : 'Delete'}</button>
+                  )
                 )}
               </li>
             );

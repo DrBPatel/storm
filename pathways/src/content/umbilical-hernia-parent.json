@@ -7,7 +7,7 @@
   "topic": "Paediatric umbilical hernia",
   "audience": "parent",
   "goal": "Understand umbilical hernias, compare the options and prepare for the consultation.",
-  "provenance": "Clinical position: A/Prof Patel. DRAFT until he approves it. Anything marked as a gap has not been written yet.",
+  "provenance": "Clinical position: A/Prof Patel. The comparison page was drafted from published sources by AI and has not been checked. All DRAFT until he approves it.",
   "urgentCare": {
     "heading": "When to go to the emergency department",
     "intro": "At any age, this is an emergency if any of these is true:",
@@ -123,77 +123,101 @@
       "id": "compare",
       "type": "riskBenefit",
       "title": "Compare the options",
-      "intro": "Both options are shown in the same way. The order doesn’t mean one is better.",
+      "intro": "Both options are shown in the same way. The order doesn’t mean one is better.\n\n[CLINICIAN TO COMPLETE: check and approve the draft wording on this page, then delete this note]",
       "options": [
         {
           "id": "wait",
           "name": "Watch and wait",
-          "summary": "No operation for now. [CLINICIAN TO COMPLETE: what this involves for the family]",
+          "summary": "No operation for now. You keep an eye on the hernia with your doctor. You can still choose repair later.",
           "benefits": [
-            "[CLINICIAN TO COMPLETE: benefits]"
+            "Most umbilical hernias close without surgery",
+            "Your child avoids an operation and a general anaesthetic",
+            "You keep the choice of repair for later"
           ],
           "risks": [
-            "[CLINICIAN TO COMPLETE: risks]"
+            "The hernia may not close, and your child may still have an operation later. Closing is less likely if it is still there after age 3, or if the opening is large",
+            "Bowel can get trapped in the hernia. This is uncommon, but it is an emergency",
+            "You need to know the emergency signs and keep watching for them"
           ],
           "likelihoods": [
             {
               "id": "w1",
-              "label": "The hernia closing without an operation",
-              "per100": null,
+              "label": "Closing by age 5, counting all babies who have one. The chance is lower for an older child who still has it",
+              "per100": 89,
               "source": {
-                "citation": "",
+                "citation": "Age and Probability of Spontaneous Umbilical Hernia Closure. JAMA Pediatrics, 2024.",
+                "url": "https://doi.org/10.1001/jamapediatrics.2024.0087",
                 "reviewDate": ""
               }
             },
             {
               "id": "w2",
-              "label": "Needing emergency care while waiting",
+              "label": "Bowel getting trapped while waiting",
               "per100": null,
               "source": {
-                "citation": "",
+                "citation": "American Academy of Pediatrics, Section on Surgery. Choosing Wisely list: umbilical hernia.",
+                "url": "https://downloads.aap.org/AAP/PDF/Choosing%20Wisely/CWSurgery.pdf",
                 "reviewDate": ""
               }
             }
           ],
-          "ifWeWait": "[CLINICIAN TO COMPLETE: what may change over time]",
+          "ifWeWait": "The hernia may close. If it doesn’t, you can still talk about repair. If your child has any emergency sign, go to the emergency department.",
           "source": {
-            "citation": "",
+            "citation": "AAP Choosing Wisely list; Healthdirect; Sydney Children’s Hospitals Network factsheet.",
+            "url": "https://www.schn.health.nsw.gov.au/umbilical-hernia-factsheet",
             "reviewDate": ""
           }
         },
         {
           "id": "repair",
           "name": "Repair",
-          "summary": "An operation to close the hernia. [CLINICIAN TO COMPLETE: what this involves for the family]",
+          "summary": "An operation to close the hernia, under a general anaesthetic. The surgeon makes a small cut at the belly button and closes the opening with stitches that dissolve. Most children go home the same day.",
           "benefits": [
-            "[CLINICIAN TO COMPLETE: benefits]"
+            "The opening is closed, so you don’t have to wait to see if it closes",
+            "Bowel is much less likely to get trapped once the opening is closed",
+            "The lump is repaired, although the belly button may still stick out"
           ],
           "risks": [
-            "[CLINICIAN TO COMPLETE: risks]"
+            "Bleeding or a wound infection",
+            "The hernia may come back",
+            "A general anaesthetic has its own risks. The anaesthetist can explain them. There will also be a scar, which fades but doesn’t go away completely"
           ],
           "likelihoods": [
             {
               "id": "r1",
-              "label": "The hernia coming back after repair",
-              "per100": null,
+              "label": "The hernia coming back within 3 years of repair",
+              "per100": 0.57,
               "source": {
-                "citation": "",
+                "citation": "Halleran DR, Minneci PC, Cooper JN. Age and umbilical hernia repair outcomes in children. J Pediatr 2020;217:125–130.",
+                "url": "https://doi.org/10.1016/j.jpeds.2019.10.035",
                 "reviewDate": ""
               }
             },
             {
               "id": "r2",
-              "label": "A complication after the operation",
-              "per100": null,
+              "label": "A problem after the operation, in children over 4",
+              "per100": 3,
               "source": {
-                "citation": "",
+                "citation": "Age-dependent outcomes in asymptomatic umbilical hernia repair (one hospital).",
+                "url": "https://doi.org/10.1007/s00383-018-4413-3",
+                "reviewDate": ""
+              }
+            },
+            {
+              "id": "r3",
+              "label": "A problem after the operation, in children under 4",
+              "per100": 12,
+              "source": {
+                "citation": "Age-dependent outcomes in asymptomatic umbilical hernia repair (one hospital).",
+                "url": "https://doi.org/10.1007/s00383-018-4413-3",
                 "reviewDate": ""
               }
             }
           ],
-          "ifWeWait": "[CLINICIAN TO COMPLETE: what happens if repair is delayed]",
+          "ifWeWait": "If there is no pain and there are no emergency signs, repair can usually wait. Problems after repair seem to be less common in children over 4. Pain or an emergency sign changes this.",
           "source": {
-            "citation": "",
+            "citation": "AAP Choosing Wisely list; Healthdirect; Sydney Children’s Hospitals Network factsheet.",
+            "url": "https://www.schn.health.nsw.gov.au/umbilical-hernia-factsheet",
             "reviewDate": ""
           }
         }

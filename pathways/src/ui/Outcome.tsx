@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AUDIENCES } from '../engine/audiences';
 import { results, visited, type Session } from '../engine/engine';
 import type { Responses } from '../engine/session-data';
 import type { ChecklistNode, Module, OutcomeNode, RiskBenefitNode } from '../engine/types';
+import { fileName, isHosted, printableHtml, saveFile } from '../host';
 import { saveRecord } from '../store';
 import { Marked, RichText, UrgentAdvice } from './common';
 import { RiskBenefit } from './RiskBenefit';
@@ -21,6 +22,7 @@ const today = () => new Date().toLocaleDateString(undefined, { dateStyle: 'long'
 
 export function Outcome(p: Props) {
   const { module: m, node, session, responses, isPreview } = p;
+  const [problem, setProblem] = useState<string | null>(null);
   const config = AUDIENCES[m.audience];
   const r = results(m, session);
   const gaps = r.topics.filter((t) => t.score < t.max);
@@ -94,7 +96,14 @@ export function Outcome(p: Props) {
         );
       })}
       {config.results.includes('summary') && <PrintAppendix {...p} />}
-      <button type="button" className="btn btn-primary no-print" onClick={() => window.print()}>Print or save as PDF</button>
+      {isHosted ? (
+        <div className="no-print">
+          <button type="button" className="btn btn-primary" onClick={() => void saveFile(fileName(m.title, 'html'), printableHtml(node.title), 'text/html').then(setProblem)}>Save a copy to print</button>
+          <p role="status">{problem}</p>
+        </div>
+      ) : (
+        <button type="button" className="btn btn-primary no-print" onClick={() => window.print()}>Print or save as PDF</button>
+      )}
     </>
   );
 }

@@ -11,6 +11,7 @@ import { markReviewed, publish, toDraft } from '../engine/lifecycle';
 import type { AudienceId, Module, ModuleNode, NodeType } from '../engine/types';
 import { blockersFor, validate, type Issue } from '../engine/validate';
 import { editModule, getModule, putModule, useStore } from '../store';
+import { fileName, saveFile } from '../host';
 import { ImportButton } from '../ui/Create';
 import { StatusChip } from '../ui/common';
 import { Player } from '../ui/Player';
@@ -51,6 +52,7 @@ function EditorView({ module: raw }: { module: Module }) {
   // Modules written by hand have no positions. Lay them out for display without counting it as an edit.
   const m = useMemo(() => (raw.nodes.every((n) => n.position) ? raw : fillPositions(raw)), [raw]);
   const issues = useMemo(() => validate(m), [m]);
+  const { synced } = useStore();
   const [selected, setSelected] = useState<string>(m.startId);
   const [tab, setTab] = useState<Tab>('node');
   const [past, setPast] = useState<Module[]>([]);
@@ -147,30 +149,23 @@ function EditorView({ module: raw }: { module: Module }) {
     if (from && c.sourceHandle && c.source !== c.target) setNode(withLink(from, c.sourceHandle, c.target), '');
   };
 
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([exportModule(m)], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${m.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'module'}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  const download = async () => setMessage(await saveFile(fileName(m.title, 'json'), exportModule(m), 'application/json'));
 
   const mustFix = blockersFor(issues, 'published').length;
   return (
     <div className="editor">
       <header className="editor-bar">
-        <a className="btn btn-quiet" href="#/create">Back</a>
+        <a className="btn btn-quiet" href="#create">Back</a>
         <h1>{m.title || 'Untitled module'}</h1>
         <StatusChip status={m.status} />
         <div className="row">
           <button type="button" className="btn" disabled={!past.length} onClick={undo}>Undo</button>
           <button type="button" className="btn btn-primary" onClick={() => setPreview(m.startId)}>Preview</button>
-          <button type="button" className="btn" onClick={download}>Export JSON</button>
+          <button type="button" className="btn" onClick={() => void download()}>Export JSON</button>
           <ImportButton onError={setMessage} />
         </div>
       </header>
-      <p className="editor-message" role="status">{message ?? 'Changes save as you go, in this browser.'}</p>
+      <p className="editor-message" role="status">{message ?? (synced ? 'Changes save as you go, with this page.' : 'Changes save as you go, in this browser.')}</p>
 
       <div className="editor-body">
         <section className="map" aria-label="Module map">

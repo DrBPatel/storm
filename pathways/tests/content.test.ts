@@ -19,12 +19,11 @@ describe('built-in modules', () => {
     expect(validate(m).filter((i) => !content.includes(i.code))).toEqual([]);
   });
 
-  it('no clinical module carries a number for a likelihood', () => {
+  it('every clinical likelihood stays hidden until a clinician confirms its source', () => {
     for (const m of BUILTINS.filter((x) => x.id !== COURSE_ID))
       for (const n of m.nodes)
         if (n.type === 'riskBenefit')
           for (const f of n.options.flatMap((o) => o.likelihoods)) {
-            expect(f.per100).toBeNull();
             expect(figureProblem(f)).not.toBeNull();
           }
   });

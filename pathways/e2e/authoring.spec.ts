@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { accessible, h1, next, noSidewaysScroll, press } from './helpers';
 
 test('make a parent module with the wizard on a phone, then play it', async ({ page }) => {
-  await page.goto('/#/create');
+  await page.goto('/#create');
   await page.getByRole('link', { name: 'Start the wizard' }).click();
   await next(page);
   await expect(page.getByRole('alert')).toHaveText('Give the module a title.');
@@ -49,7 +49,7 @@ test('make a parent module with the wizard on a phone, then play it', async ({ p
 });
 
 test('wizard: two outcomes for a trainee, with gaps on the wrong path', async ({ page }) => {
-  await page.goto('/#/wizard');
+  await page.goto('/#wizard');
   await page.getByText('Case readiness and gaps').click();
   await page.getByLabel('Module title').fill('Case prep');
   await next(page);
@@ -81,7 +81,7 @@ test('editor: add, link by drag and by form, undo, preview, review and publish',
       { id: 'z', type: 'outcome', title: 'Finish', sections: { review: [{ text: 'Read on' }] } },
     ],
   };
-  await page.goto('/#/create');
+  await page.goto('/#create');
   await page.locator('input[type=file]').setInputFiles({ name: 'small.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(make)) });
   await h1(page, 'Small');
   const checks = page.getByRole('tab', { name: /Checks/ });
@@ -153,7 +153,7 @@ test('editor: add, link by drag and by form, undo, preview, review and publish',
 });
 
 test('a demo cannot be marked reviewed while gaps remain; bad files are refused', async ({ page }) => {
-  await page.goto('/#/edit/umbilical-hernia-parent');
+  await page.goto('/#edit-umbilical-hernia-parent');
   await page.getByRole('tab', { name: /Checks/ }).click();
   await page.getByLabel('Reviewer name').fill('Dr Test');
   await page.getByLabel('Role').fill('Surgeon');
@@ -163,13 +163,13 @@ test('a demo cannot be marked reviewed while gaps remain; bad files are refused'
   await expect(page.locator('.editor-bar .chip')).toHaveText('Draft');
   await noSidewaysScroll(page);
 
-  await page.goto('/#/create');
+  await page.goto('/#create');
   await page.locator('input[type=file]').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{oops') });
   await expect(page.getByRole('alert')).toContainText('not valid JSON');
 });
 
 test('preview keeps emergency signs working inside the editor', async ({ page }) => {
-  await page.goto('/#/edit/umbilical-hernia-parent');
+  await page.goto('/#edit-umbilical-hernia-parent');
   await press(page, 'Preview');
   await press(page, 'Emergency signs');
   await press(page, 'Close and go back');
@@ -184,7 +184,7 @@ test('real video gets a captions track, and falls back to the script if it fails
   let release = () => {};
   const held = new Promise<void>((r) => (release = r));
   await page.route('https://media.invalid/**', async (r) => { await held; await r.abort(); });
-  await page.goto('/#/create');
+  await page.goto('/#create');
   await page.locator('input[type=file]').setInputFiles({ name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(m)) });
   await press(page, 'Preview');
   await expect(page.locator('track[kind=captions]')).toHaveAttribute('src', /^blob:/);

@@ -17,10 +17,13 @@ export function go(path: string) {
   window.location.hash = path;
 }
 
+/** Plain #name links, because a hosted page only passes those through. */
+export const linkTo = (page: 'play' | 'edit', id: string) => `#${page}-${encodeURIComponent(id)}`;
+
 export function App() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash);
   const { problem } = useStore();
-  const [, page = '', rawId = ''] = hash.replace(/^#/, '').split('/');
+  const [, page = hash.slice(1), rawId = ''] = /^#(play|edit)-(.+)$/.exec(hash) ?? [];
   let id = rawId;
   try {
     id = decodeURIComponent(rawId);
@@ -36,7 +39,7 @@ export function App() {
   const module = getModule(id);
   let view;
   if (page === 'play' && module)
-    view = <Player key={module.id} module={module} onExit={() => go('/')} />;
+    view = <Player key={module.id} module={module} onExit={() => go('modules')} />;
   else if (page === 'edit' && module) view = <Editor key={module.id} moduleId={module.id} />;
   else if (page === 'wizard') view = <Wizard />;
   else if (page === 'create') view = <Create />;
@@ -45,7 +48,7 @@ export function App() {
       <main className="page">
         <h1>Module not found</h1>
         <p>It may have been made on another device. Modules are saved in this browser only.</p>
-        <a className="btn" href="#/">Back to modules</a>
+        <a className="btn" href="#modules">Back to modules</a>
       </main>
     );
   else view = <Library />;

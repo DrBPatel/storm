@@ -40,7 +40,7 @@ test('umbilical hernia, parent: every section, start to finish', async ({ page }
   expect(Math.abs(a.w - b.w)).toBeLessThanOrEqual(1);
   expect(a.y).toBe(b.y);
   await expect(page.locator('.icons')).toHaveCount(0);
-  await expect(page.locator('.no-figure')).toHaveCount(4);
+  await expect(page.locator('.no-figure')).toHaveCount(5);
   await next(page);
 
   for (const name of ['The operation and anaesthetic', 'Recovery']) {
@@ -66,7 +66,7 @@ test('umbilical hernia, parent: every section, start to finish', async ({ page }
 });
 
 test('refreshing keeps the place and ticks but never the typed notes', async ({ page }) => {
-  await page.goto('/#/play/antenatal-hydronephrosis-parent');
+  await page.goto('/#play-antenatal-hydronephrosis-parent');
   await press(page, 'Start');
   await next(page);
   await press(page, 'I’ve finished reading');
@@ -82,7 +82,7 @@ test('refreshing keeps the place and ticks but never the typed notes', async ({ 
 
 test('antenatal hydronephrosis, parent: start to finish', async ({ page }) => {
   test.slow();
-  await page.goto('/#/play/antenatal-hydronephrosis-parent');
+  await page.goto('/#play-antenatal-hydronephrosis-parent');
   await press(page, 'Start');
   await parentScreen(page, 'What the scan found', MATERNITY);
   await next(page);
@@ -100,7 +100,7 @@ test('antenatal hydronephrosis, parent: start to finish', async ({ page }) => {
 });
 
 test('umbilical hernia, GP: wrong answer branches to a recap, then score, reflection and record', async ({ page }) => {
-  await page.goto('/#/play/umbilical-hernia-gp');
+  await page.goto('/#play-umbilical-hernia-gp');
   await press(page, 'Start');
   for (const name of ['Assessment', 'Differentials', 'Red flags', 'When to refer', 'Counselling parents']) {
     await h1(page, name);
@@ -129,7 +129,7 @@ test('umbilical hernia, GP: wrong answer branches to a recap, then score, reflec
 });
 
 test('antenatal hydronephrosis, GP: start to finish', async ({ page }) => {
-  await page.goto('/#/play/antenatal-hydronephrosis-gp');
+  await page.goto('/#play-antenatal-hydronephrosis-gp');
   await press(page, 'Start');
   for (let i = 0; i < 5; i++) {
     await noSidewaysScroll(page);
@@ -145,7 +145,7 @@ test('antenatal hydronephrosis, GP: start to finish', async ({ page }) => {
 });
 
 test('training course runs on the same player and shows topics to review', async ({ page }) => {
-  await page.goto('/#/play/how-to-make-a-module');
+  await page.goto('/#play-how-to-make-a-module');
   await press(page, 'Start');
   await next(page);
   await next(page);

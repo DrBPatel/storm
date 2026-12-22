@@ -15,6 +15,20 @@ These block review. The app marks each one as a gap.
 9. **Checklist items and suggested questions** ("What matters to you", "Questions for the surgeon") are my wording. Please check they are balanced.
 10. **GP quiz cases for umbilical hernia** are my wording. The answers use only the supplied position.
 
+## Comparison page: drafted by AI, not checked
+
+A/Prof Patel asked for a draft. The network blocked every source site, so I worked from search extracts, not the papers. Each figure has its number and source filled in, but no review date, so parents can't see it. Open the source, confirm it, then enter the date.
+
+| Figure | Draft | From | Watch for |
+| --- | --- | --- | --- |
+| Closing by age 5 | 89 in 100 (88.6%) | JAMA Pediatrics 2024 | Counts all babies. A 4-year-old who still has one has a lower chance. The AAP list says about 85% |
+| Bowel trapped while waiting | Left empty | AAP Choosing Wisely | Published only as a range, 0.2% to 4.5%. The page can't show a range, and picking one end would mislead |
+| Coming back within 3 years | Fewer than 1 in 100 (0.57%) | J Pediatr 2020, 9,809 children | The AAP list gives 0.27% to 2.44% |
+| Problem after repair, over 4 | 3 in 100 (3.1%) | One hospital, 2018 | Small study. Healthy children with no symptoms |
+| Problem after repair, under 4 | 12 in 100 (12.3%) | Same study | Same limits |
+
+Not found in a source, so check these most carefully: "Bowel is much less likely to get trapped once the opening is closed", and the general wording on anaesthetic risk. Healthdirect is the source for "less likely after age 3".
+
 ## Safety
 
 - **Parents choose topics. They never answer questions about symptoms.** Parent answers can't carry a score.
@@ -50,5 +64,6 @@ These block review. The app marks each one as a gap.
 
 - **It lives in `pathways/`** because this repository holds an unrelated Python project, which is unchanged.
 - **React Flow (MIT) draws the map.** It loads only for authors. Every link can also be set from a form, without dragging.
-- **Modules are saved in one browser.** Two tabs editing at once will overwrite each other.
+- **Run from code, modules are saved in one browser.** As a hosted Claude page they are saved with the page and follow you between devices. If two people edit one module at once, the later save wins.
+- **The hosted page can't print, or play video from other sites.** It saves a printable copy instead, and shows the script.
 - **Video files aren't stored**, because local storage is too small. Use links.

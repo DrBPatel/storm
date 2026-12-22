@@ -36,7 +36,7 @@ function Likelihood({ figure: f }: { figure: Figure }) {
     <div className="likelihood">
       <p><strong><Marked text={f.label} /></strong></p>
       {f.per100 === null || problem ? (
-        <div className="no-figure"><Marked text={GAP} /><span>{f.per100 === null ? 'No figure yet' : `Figure hidden: it ${problem}`}</span></div>
+        <div className="no-figure"><Marked text={GAP} /><span>{f.per100 === null ? 'No figure yet' : 'A figure is ready, but its source has not been checked'}</span></div>
       ) : (
         <>
           <IconArray value={f.per100} label={f.label} />

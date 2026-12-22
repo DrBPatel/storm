@@ -3,6 +3,7 @@ import { BUILTINS } from './content';
 import { readStored } from './engine/io';
 import { applyEdit } from './engine/lifecycle';
 import type { Module } from './engine/types';
+import { useDb, type Db, type Snapshot } from './host';
 
 const MODULES = 'pathways.modules';
 const RECORDS = 'pathways.records';
@@ -21,6 +22,8 @@ interface State {
   records: CompletionRecord[];
   /** Shown to the person when saving fails or saved data can't be read. */
   problem: string | null;
+  /** True once modules are saved with the hosted page, not only in this browser. */
+  synced: boolean;
 }
 
 function load(): State {
@@ -39,7 +42,7 @@ function load(): State {
     problem = 'Saved work could not be read from this browser.';
   }
   const savedIds = new Set(saved.map((m) => m.id));
-  return { modules: [...BUILTINS.filter((m) => !savedIds.has(m.id)), ...saved], records, problem };
+  return { modules: [...BUILTINS.filter((m) => !savedIds.has(m.id)), ...saved], records, problem, synced: false };
 }
 
 let state = load();
@@ -72,6 +75,7 @@ export function putModule(m: Module) {
   const exists = state.modules.some((x) => x.id === m.id);
   set({ modules: exists ? state.modules.map((x) => (x.id === m.id ? m : x)) : [...state.modules, m] });
   persistModules();
+  queue(m.id);
 }
 
 /** Save an edit. Returns true when the edit undid a review. */
@@ -96,6 +100,7 @@ export function removeModule(id: string) {
     modules: original ? state.modules.map((m) => (m.id === id ? original : m)) : state.modules.filter((m) => m.id !== id),
   });
   persistModules();
+  queue(id);
 }
 
 export function saveRecord(r: CompletionRecord) {
@@ -111,4 +116,91 @@ export function useStore(): State {
     },
     () => state,
   );
+}
+
+/*
+ * Hosted copy. One document per module, holding its JSON. The browser copy above is kept as well,
+ * so an edit made while offline is uploaded next time: the copy with the later updatedAt wins.
+ */
+const COLLECTION = 'modules';
+let db: Db | null = null;
+let remote = new Map<string, string>();
+const waiting = new Map<string, ReturnType<typeof setTimeout>>();
+const writing = new Set<string>();
+
+const docId = (id: string) => id.replace(/[^A-Za-z0-9_-]/g, (c) => `~${c.codePointAt(0)!.toString(16)}~`).slice(0, 190);
+
+/** Save after a pause in typing, one write at a time per module. */
+function queue(id: string, wait = 600) {
+  if (!db || !state.synced) return;
+  clearTimeout(waiting.get(id));
+  waiting.set(id, setTimeout(() => void upload(id), wait));
+}
+
+async function upload(id: string) {
+  if (writing.has(id)) return queue(id);
+  waiting.delete(id);
+  writing.add(id);
+  try {
+    const m = getModule(id);
+    const doc = db!.collection(COLLECTION).doc(docId(id));
+    if (m && !isPristine(m)) {
+      const json = JSON.stringify(m);
+      if (json !== remote.get(id)) await doc.set({ json });
+      remote.set(id, json);
+    } else {
+      await doc.delete();
+      remote.delete(id);
+    }
+  } catch {
+    set({ problem: 'Your changes are saved in this browser only. Export the module if you need a copy.' });
+  } finally {
+    writing.delete(id);
+  }
+}
+
+function receive(snap: Snapshot) {
+  const next = new Map<string, string>();
+  let modules = state.modules;
+  let problem = state.problem;
+  const newerHere: string[] = [];
+  for (const d of snap.docs) {
+    const json = d.data()?.json;
+    if (typeof json !== 'string') continue;
+    let r;
+    try { r = readStored(JSON.parse(json)); } catch { continue; }
+    if (!r.ok) { problem = `A saved module could not be opened: ${r.error}`; continue; }
+    const m = r.module;
+    next.set(m.id, json);
+    if (waiting.has(m.id) || writing.has(m.id)) continue;
+    const here = modules.find((x) => x.id === m.id);
+    if (here && !isPristine(here) && here.updatedAt > m.updatedAt) newerHere.push(m.id);
+    else if (!here) modules = [...modules, m];
+    else if (JSON.stringify(here) !== JSON.stringify(m)) modules = modules.map((x) => (x.id === m.id ? m : x));
+  }
+  // Gone from the page since last time: someone deleted or reset it on another device.
+  for (const id of remote.keys()) {
+    if (next.has(id) || waiting.has(id) || writing.has(id)) continue;
+    const original = BUILTINS.find((m) => m.id === id);
+    modules = original ? modules.map((m) => (m.id === id ? original : m)) : modules.filter((m) => m.id !== id);
+  }
+  remote = next;
+  set({ modules, problem, synced: true });
+  persistModules();
+  newerHere.forEach((id) => queue(id, 0));
+}
+
+/** Resolves when saved modules have arrived, or after 10 seconds without them. */
+export function connect(): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 10_000);
+    void useDb().then((found) => {
+      if (!found) return resolve();
+      db = found;
+      db.collection(COLLECTION).onSnapshot(
+        (s) => { if (!s.metadata.fromCache) { receive(s); resolve(); } },
+        () => { set({ synced: false, problem: 'Changes are now saved in this browser only. Reload the page to reconnect.' }); resolve(); },
+      );
+    }, () => resolve());
+  });
 }

@@ -23,14 +23,14 @@ export function markReviewed(m: Module, review: Review): Outcome {
     return { ok: false, reason: 'Enter the reviewer’s name and role.' };
   const n = blockersFor(validate(m), 'reviewed').length;
   if (n) return { ok: false, reason: `Fix ${n} ${n === 1 ? 'issue' : 'issues'} before review.` };
-  return { ok: true, module: { ...m, status: 'reviewed', review } };
+  return { ok: true, module: { ...m, status: 'reviewed', review, updatedAt: new Date().toISOString() } };
 }
 
 export function publish(m: Module): Outcome {
   if (m.status !== 'reviewed' || !m.review) return { ok: false, reason: 'A clinician must review this module first.' };
   const n = blockersFor(validate(m), 'published').length;
   if (n) return { ok: false, reason: `Fix ${n} ${n === 1 ? 'issue' : 'issues'} before publishing.` };
-  return { ok: true, module: { ...m, status: 'published' } };
+  return { ok: true, module: { ...m, status: 'published', updatedAt: new Date().toISOString() } };
 }
 
-export const toDraft = (m: Module): Module => ({ ...m, status: 'draft', review: undefined });
+export const toDraft = (m: Module): Module => ({ ...m, status: 'draft', review: undefined, updatedAt: new Date().toISOString() });

@@ -3,6 +3,7 @@ import { AUDIENCES, AUDIENCE_IDS } from '../engine/audiences';
 import type { AudienceId } from '../engine/types';
 import { COURSE_ID } from '../content';
 import { useStore } from '../store';
+import { linkTo } from '../App';
 import { StatusChip, UrgentButton } from './common';
 import { TopBar } from './TopBar';
 
@@ -25,7 +26,7 @@ export function Library() {
             </label>
           ))}
         </fieldset>
-        {!topics.length && <p>No modules for this audience yet. <a href="#/create">Make one</a>.</p>}
+        {!topics.length && <p>No modules for this audience yet. <a href="#create">Make one</a>.</p>}
         {topics.map((t) => (
           <section key={t}>
             <h2>{t}</h2>
@@ -33,7 +34,7 @@ export function Library() {
               {shown.filter((m) => (m.topic || 'Other') === t).map((m) => (
                 <li key={m.id} className="module-row">
                   <div>
-                    <h3><a href={`#/play/${encodeURIComponent(m.id)}`}>{m.title || 'Untitled module'}</a></h3>
+                    <h3><a href={linkTo('play', m.id)}>{m.title || 'Untitled module'}</a></h3>
                     <p>{m.goal}</p>
                     <p className="meta"><span className="chip">{AUDIENCES[m.audience].label}</span> <StatusChip status={m.status} /></p>
                   </div>
