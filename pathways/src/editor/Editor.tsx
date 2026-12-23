@@ -15,9 +15,12 @@ import { fileName, saveFile } from '../host';
 import { ImportButton } from '../ui/Create';
 import { StatusChip } from '../ui/common';
 import { Player } from '../ui/Player';
-import { autoLayout, defaultUrgentCare, NODE_LABEL, NODE_TYPES, newNode } from './factory';
+import { autoLayout, defaultUrgentCare, NODE_LABEL, NODE_TYPES, newLink, newNode } from './factory';
 import { Check, Lines, Pick, Text } from './fields';
 import { NodeForm } from './NodeForm';
+import { linkTo } from '../App';
+import { useTranslations } from '../translations';
+import { Languages } from './Languages';
 
 type FlowNode = Node<{ node: ModuleNode; isStart: boolean; issues: number }, 'step'>;
 
@@ -27,14 +30,13 @@ function StepNode({ data: { node, isStart, issues }, selected }: NodeProps<FlowN
       <Handle type="target" position={Position.Top} />
       <p className="step-type">{isStart && 'Start: '}{NODE_LABEL[node.type]}{issues > 0 && <span className="step-issues">{issues} to fix</span>}</p>
       <p className="step-title">{node.title || 'Untitled'}</p>
-      {node.type === 'question'
-        ? node.options.map((o) => (
-            <div className="step-answer" key={o.id}>
-              {o.label || 'Untitled answer'}
-              <Handle type="source" position={Position.Right} id={o.id} />
-            </div>
-          ))
-        : node.type !== 'outcome' && <Handle type="source" position={Position.Bottom} id="next" />}
+      {(node.type === 'question' ? node.options : node.type === 'topic' ? node.links : []).map((o) => (
+        <div className="step-answer" key={o.id}>
+          {o.label || 'Untitled'}
+          <Handle type="source" position={Position.Right} id={o.id} />
+        </div>
+      ))}
+      {node.type !== 'question' && node.type !== 'outcome' && <Handle type="source" position={Position.Bottom} id="next" />}
     </div>
   );
 }
@@ -46,13 +48,15 @@ export function Editor({ moduleId }: { moduleId: string }) {
   return module ? <ReactFlowProvider><EditorView module={module} /></ReactFlowProvider> : null;
 }
 
-type Tab = 'node' | 'module' | 'checks';
+const TABS = { node: 'Node', module: 'Module', languages: 'Languages', checks: 'Checks' };
+type Tab = keyof typeof TABS;
 
 function EditorView({ module: raw }: { module: Module }) {
   // Modules written by hand have no positions. Lay them out for display without counting it as an edit.
   const m = useMemo(() => (raw.nodes.every((n) => n.position) ? raw : fillPositions(raw)), [raw]);
   const issues = useMemo(() => validate(m), [m]);
   const { synced } = useStore();
+  const { all: translations } = useTranslations();
   const [selected, setSelected] = useState<string>(m.startId);
   const [tab, setTab] = useState<Tab>('node');
   const [past, setPast] = useState<Module[]>([]);
@@ -91,15 +95,17 @@ function EditorView({ module: raw }: { module: Module }) {
     const from = node?.position ?? { x: 0, y: 0 };
     const taken = new Set(m.nodes.map((n) => `${n.position?.x},${n.position?.y}`));
     let x = from.x;
-    const y = from.y + 180;
+    const y = from.y + 180 + 36 * (node?.type === 'question' ? node.options.length : node?.type === 'topic' ? node.links.length : 0);
     while (taken.has(`${x},${y}`)) x += 260;
-    const created = { ...newNode(type, m.audience), position: { x, y } };
+    const created: ModuleNode = { ...newNode(type, m.audience), position: { x, y } };
     // Follow on from the selected node when it has a single free link.
-    const chain = node && 'next' in node && node.next === null;
+    const chain = node && 'next' in node && node.next === null && node.type !== 'topic';
+    // A page added under a topic becomes one of its links, and returns to it.
+    if (node?.type === 'topic' && created.type === 'topic') created.next = node.id;
     edit({
       ...m,
       startId: m.nodes.length ? m.startId : created.id,
-      nodes: [...m.nodes.map((n) => (chain && n.id === node.id ? withLink(n, 'next', created.id) : n)), created],
+      nodes: [...m.nodes.map((n) => (n.id !== node?.id ? n : n.type === 'topic' ? { ...n, links: [...n.links, newLink(created.title, created.id)] } : chain ? withLink(n, 'next', created.id) : n)), created],
     });
     select(created.id);
     setTimeout(() => void flow.fitView({ nodes: [{ id: created.id }], maxZoom: 1, duration: 200 }), 50);
@@ -131,7 +137,9 @@ function EditorView({ module: raw }: { module: Module }) {
       m.nodes.flatMap((n) =>
         linksOf(n).flatMap((l) =>
           l.target && m.nodes.some((x) => x.id === l.target)
-            ? [{ id: `${n.id}:${l.handle}`, source: n.id, sourceHandle: l.handle, target: l.target, markerEnd: { type: MarkerType.ArrowClosed }, focusable: false }]
+            ? [{ id: `${n.id}:${l.handle}`, source: n.id, sourceHandle: l.handle, target: l.target, markerEnd: { type: MarkerType.ArrowClosed }, focusable: false,
+                // The way back up is faint, so the way down stands out.
+                ...(n.type === 'topic' && l.handle === 'next' ? { style: { strokeDasharray: '4 6', opacity: 0.45 } } : {}) }]
             : [],
         ),
       ),
@@ -149,7 +157,7 @@ function EditorView({ module: raw }: { module: Module }) {
     if (from && c.sourceHandle && c.source !== c.target) setNode(withLink(from, c.sourceHandle, c.target), '');
   };
 
-  const download = async () => setMessage(await saveFile(fileName(m.title, 'json'), exportModule(m), 'application/json'));
+  const download = async () => setMessage(await saveFile(fileName(m.title, 'json'), exportModule(m, translations.filter((t) => t.moduleId === m.id)), 'application/json'));
 
   const mustFix = blockersFor(issues, 'published').length;
   return (
@@ -161,6 +169,7 @@ function EditorView({ module: raw }: { module: Module }) {
         <div className="row">
           <button type="button" className="btn" disabled={!past.length} onClick={undo}>Undo</button>
           <button type="button" className="btn btn-primary" onClick={() => setPreview(m.startId)}>Preview</button>
+          <a className="btn" href={linkTo('film', m.id)}>Filming list</a>
           <button type="button" className="btn" onClick={() => void download()}>Export JSON</button>
           <ImportButton onError={setMessage} />
         </div>
@@ -196,9 +205,9 @@ function EditorView({ module: raw }: { module: Module }) {
 
         <section className="inspector" aria-label="Details">
           <div className="tabs" role="tablist" aria-label="Details">
-            {(['node', 'module', 'checks'] as const).map((t) => (
+            {(Object.keys(TABS) as Tab[]).map((t) => (
               <button key={t} type="button" role="tab" id={`tab-${t}`} aria-controls="panel" aria-selected={tab === t} onClick={() => setTab(t)}>
-                {t === 'node' ? 'Node' : t === 'module' ? 'Module' : `Checks (${mustFix})`}
+                {TABS[t]}{t === 'checks' && ` (${mustFix})`}
               </button>
             ))}
           </div>
@@ -221,6 +230,7 @@ function EditorView({ module: raw }: { module: Module }) {
               </>
             )}
             {tab === 'module' && <ModuleForm module={m} onChange={(x) => edit(x, 'module')} />}
+            {tab === 'languages' && <Languages module={m} />}
             {tab === 'checks' && <Checks module={m} issues={issues} onSelect={(id) => select(id, true)} onMessage={setMessage} />}
           </div>
         </section>

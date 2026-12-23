@@ -68,7 +68,7 @@
       "id": "nodes",
       "type": "info",
       "title": "The building blocks",
-      "body": "- Video: a script, then a video and captions when they’re ready.\n- Question: answers that each lead somewhere.\n- Info: a page of text.\n- Compare options: benefits and risks side by side.\n- Checklist: statements to tick, such as what matters to you.\n- Outcome: an ending. Every path must reach one.",
+      "body": "- Topic: a video, picture and text on one page, with links to go deeper.\n- Video: a script, then a video and captions when they’re ready.\n- Question: answers that each lead somewhere.\n- Info: a page of text.\n- Compare options: benefits and risks side by side.\n- Checklist: statements to tick, such as what matters to you.\n- Outcome: an ending. Every path must reach one.",
       "next": "demo"
     },
     {

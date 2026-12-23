@@ -6,6 +6,7 @@ import { Create } from './ui/Create';
 
 // Authoring is a separate download, so a parent on a phone never fetches it.
 const Editor = lazy(() => import('./editor/Editor').then((m) => ({ default: m.Editor })));
+const Filming = lazy(() => import('./editor/Filming').then((m) => ({ default: m.Filming })));
 const Wizard = lazy(() => import('./editor/Wizard').then((m) => ({ default: m.Wizard })));
 
 const subscribe = (l: () => void) => {
@@ -18,12 +19,12 @@ export function go(path: string) {
 }
 
 /** Plain #name links, because a hosted page only passes those through. */
-export const linkTo = (page: 'play' | 'edit', id: string) => `#${page}-${encodeURIComponent(id)}`;
+export const linkTo = (page: 'play' | 'edit' | 'film', id: string) => `#${page}-${encodeURIComponent(id)}`;
 
 export function App() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash);
   const { problem } = useStore();
-  const [, page = hash.slice(1), rawId = ''] = /^#(play|edit)-(.+)$/.exec(hash) ?? [];
+  const [, page = hash.slice(1), rawId = ''] = /^#(play|edit|film)-(.+)$/.exec(hash) ?? [];
   let id = rawId;
   try {
     id = decodeURIComponent(rawId);
@@ -41,9 +42,10 @@ export function App() {
   if (page === 'play' && module)
     view = <Player key={module.id} module={module} onExit={() => go('modules')} />;
   else if (page === 'edit' && module) view = <Editor key={module.id} moduleId={module.id} />;
+  else if (page === 'film' && module) view = <Filming key={module.id} moduleId={module.id} />;
   else if (page === 'wizard') view = <Wizard />;
   else if (page === 'create') view = <Create />;
-  else if (page === 'play' || page === 'edit')
+  else if (page === 'play' || page === 'edit' || page === 'film')
     view = (
       <main className="page">
         <h1>Module not found</h1>

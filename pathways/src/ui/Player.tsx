@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AUDIENCES } from '../engine/audiences';
 import { advance, answer, back, findNode, start, stepsToOutcome, type Session } from '../engine/engine';
 import { noResponses, type Responses } from '../engine/session-data';
-import type { AnswerOption, Module, ModuleNode, QuestionNode } from '../engine/types';
-import { filled } from '../engine/validate';
+import { LANGUAGES, offered, progress, translate } from '../engine/translate';
+import type { AnswerOption, Module, ModuleNode, QuestionNode, TopicNode } from '../engine/types';
+import { useTranslations } from '../translations';
 import { DraftBanner, RichText, UrgentAdvice, UrgentButton } from './common';
-import { Note, Outcome, Ticks } from './Outcome';
+import { LanguageContext, useLanguage } from './language';
+import { Note, Outcome, Ticks, useTickItems } from './Outcome';
 import { RiskBenefit } from './RiskBenefit';
-import { VideoCard } from './VideoCard';
+import { TopicMedia, VideoCard } from './VideoCard';
 
 interface Props {
   module: Module;
@@ -34,7 +36,39 @@ function restore(m: Module): Saved | null {
   }
 }
 
-export function Player({ module: m, onExit, previewFrom }: Props) {
+const LANG = 'pathways.language';
+
+/** Picks the language, then plays the module in it. Changing language never loses your place. */
+export function Player(p: Props) {
+  const { all } = useTranslations();
+  const [wanted, setWanted] = useState(() => { try { return localStorage.getItem(LANG) ?? 'en'; } catch { return 'en'; } });
+  const choices = useMemo(() => offered(p.module, all), [p.module, all]);
+  const chosen = choices.find((t) => t.lang === wanted);
+  const { module, ui } = useMemo(() => translate(p.module, chosen), [p.module, chosen]);
+  const lang = chosen?.lang ?? 'en';
+  const language = useMemo(() => ({ lang, ui, source: p.module }), [lang, ui, p.module]);
+  const choose = (l: string) => {
+    setWanted(l);
+    try { localStorage.setItem(LANG, l); } catch { /* The choice just won't be remembered. */ }
+  };
+  return (
+    <LanguageContext value={language}>
+      <div className="player" lang={lang} dir={LANGUAGES[lang]?.rtl ? 'rtl' : 'ltr'}>
+        <Screens {...p} module={module}
+          unchecked={!!chosen && !progress(p.module, chosen).checked}
+          picker={choices.length > 0 && (
+            <select className="language" aria-label={ui.language} value={lang} onChange={(e) => choose(e.target.value)}>
+              <option value="en" lang="en">English</option>
+              {choices.map((t) => <option key={t.lang} value={t.lang} lang={t.lang}>{LANGUAGES[t.lang].name}</option>)}
+            </select>
+          )} />
+      </div>
+    </LanguageContext>
+  );
+}
+
+function Screens({ module: m, onExit, previewFrom, picker, unchecked }: Props & { picker: ReactNode; unchecked: boolean }) {
+  const { t } = useLanguage();
   const isPreview = previewFrom !== undefined;
   const config = AUDIENCES[m.audience];
   const [saved] = useState(() => (isPreview ? null : restore(m)));
@@ -80,42 +114,48 @@ export function Player({ module: m, onExit, previewFrom }: Props) {
   const tick = (k: string, item: string) =>
     setResponses((r) => {
       const now = r.ticks[k] ?? [];
-      return { ...r, ticks: { ...r.ticks, [k]: now.includes(item) ? now.filter((t) => t !== item) : [...now, item] } };
+      return { ...r, ticks: { ...r.ticks, [k]: now.includes(item) ? now.filter((x) => x !== item) : [...now, item] } };
     });
   const note = (k: string, text: string) => setResponses((r) => ({ ...r, notes: { ...r.notes, [k]: text } }));
 
-  const choose = (o: AnswerOption) => {
-    if (config.scored && o.feedback) setPicked(o);
+  const choose = (o: AnswerOption | TopicNode['links'][number]) => {
+    if (config.scored && 'feedback' in o && o.feedback) setPicked(o);
     else move(answer(m, session!, o.id));
   };
 
   const done = session?.steps.length ?? 0;
   const left = session ? stepsToOutcome(m, session.current) : null;
-  const canContinue = node && node.type !== 'outcome' && (node.type !== 'question' || picked);
+  const canContinue = node && node.type !== 'outcome' && (node.type !== 'question' || picked) && !(node.type === 'topic' && node.next === null && node.links.length);
+  // Pages under a topic return to it by name. That replaces Back, which would do nearly the same thing.
+  const parent = node && 'next' in node ? findNode(m, node.next) : undefined;
+  const up = parent?.type === 'topic' && session!.steps.some((s) => s.nodeId === parent.id) ? parent : undefined;
+  const isTop = node?.type === 'topic' && !canContinue && done > 0;
 
   return (
-    <div className="player">
+    <>
       <header className="player-bar">
-        <button type="button" className="btn btn-quiet" onClick={onExit}>{isPreview ? 'Close preview' : 'Exit'}</button>
+        <button type="button" className="btn btn-quiet" onClick={onExit}>{isPreview ? 'Close preview' : t('exit')}</button>
+        {picker}
         <UrgentButton module={m} />
-        {session && (
+        {session && node?.type !== 'topic' && (
           <div className="progress" aria-hidden="true"><span style={{ width: `${left === null ? 0 : (100 * done) / Math.max(1, done + left)}%` }} /></div>
         )}
       </header>
       <DraftBanner module={m} />
+      {unchecked && <p className="draft-banner unchecked">{t('uncheckedTranslation')} <span lang="en" dir="ltr">Translation not checked.</span></p>}
       <main className="stage">
         {!session ? (
           <>
-            <p className="eyebrow">For {config.label === 'GP' ? 'GPs' : `${config.label.toLowerCase()}s`}</p>
+            <p className="eyebrow">{t('forAudience')}</p>
             <h1 ref={headingRef} tabIndex={-1}>{m.title}</h1>
             <p className="lead">{m.goal}</p>
-            <p>{config.notice}</p>
+            <p>{t('notice')}</p>
             {m.provenance && <p className="hint">{m.provenance}</p>}
           </>
         ) : !node ? (
           <>
-            <h1 ref={headingRef} tabIndex={-1}>This path isn’t finished</h1>
-            <p>The author hasn’t chosen what comes next. Go back and try another choice.</p>
+            <h1 ref={headingRef} tabIndex={-1}>{t('unfinished')}</h1>
+            <p>{t('unfinishedNote')}</p>
           </>
         ) : (
           <>
@@ -127,20 +167,20 @@ export function Player({ module: m, onExit, previewFrom }: Props) {
           </>
         )}
       </main>
-      <nav className="player-nav" aria-label="Module steps">
+      {!isTop && <nav className="player-nav" aria-label="Module steps">
         {!session ? (
-          <button type="button" className="btn btn-primary" onClick={() => move(start(m))}>Start</button>
+          <button type="button" className="btn btn-primary" onClick={() => move(start(m))}>{t('start')}</button>
         ) : (
           <>
-            <button type="button" className="btn" disabled={isPreview && !done} onClick={() => (picked ? setPicked(null) : move(done ? back(session) : null))}>Back</button>
+            {!up && !isTop && <button type="button" className="btn" disabled={isPreview && !done} onClick={() => (picked ? setPicked(null) : move(done ? back(session) : null))}>{t('back')}</button>}
             {canContinue && (
-              <button type="button" className="btn btn-primary" onClick={() => move(picked ? answer(m, session, picked.id) : advance(m, session))}>Continue</button>
+              <button type="button" className="btn btn-primary" onClick={() => move(picked ? answer(m, session, picked.id) : advance(m, session))}>{up ? t('backTo', { title: up.title }) : t('continue')}</button>
             )}
-            {node?.type === 'outcome' && <button type="button" className="btn" onClick={restart}>Start again</button>}
+            {node?.type === 'outcome' && <button type="button" className="btn" onClick={restart}>{t('startAgain')}</button>}
           </>
         )}
-      </nav>
-    </div>
+      </nav>}
+    </>
   );
 }
 
@@ -150,7 +190,7 @@ interface BodyProps {
   session: Session;
   responses: Responses;
   picked: AnswerOption | null;
-  onChoose: (o: AnswerOption) => void;
+  onChoose: (o: AnswerOption | TopicNode['links'][number]) => void;
   onTick: (key: string, item: string) => void;
   onNote: (key: string, text: string) => void;
   isPreview: boolean;
@@ -158,11 +198,22 @@ interface BodyProps {
 
 function NodeBody(p: BodyProps) {
   const { node, module: m, responses } = p;
+  const { t } = useLanguage();
+  const items = useTickItems();
   switch (node.type) {
     case 'video':
       return <VideoCard key={node.id} node={node} />;
     case 'info':
       return <>{node.urgent && <UrgentAdvice module={m} />}<RichText text={node.body} /></>;
+    case 'topic':
+      return (
+        <>
+          {node.urgent && <UrgentAdvice module={m} />}
+          <TopicMedia key={node.id} node={node} module={m} />
+          <RichText text={node.body} />
+          {node.links.length > 0 && <nav aria-labelledby="deeper"><h2 id="deeper">{t('deeper')}</h2><Choices {...p} node={node} options={node.links} /></nav>}
+        </>
+      );
     case 'question':
       return <Question {...p} node={node} />;
     case 'riskBenefit':
@@ -171,11 +222,11 @@ function NodeBody(p: BodyProps) {
       return (
         <>
           <RichText text={node.prompt} />
-          <Ticks items={filled(node.statements)} ticked={responses.ticks[node.id] ?? []} onTick={(t) => p.onTick(node.id, t)} />
+          <Ticks items={items(node)} ticked={responses.ticks[node.id] ?? []} onTick={(k) => p.onTick(node.id, k)} />
           {node.notePrompt && (
             <>
-              <Note label={node.notePrompt} value={responses.notes[node.id] ?? ''} onChange={(t) => p.onNote(node.id, t)} />
-              <p className="hint">Don’t enter names or medical details. Notes aren’t saved: they go when you close or refresh this page.</p>
+              <Note label={node.notePrompt} value={responses.notes[node.id] ?? ''} onChange={(v) => p.onNote(node.id, v)} />
+              <p className="hint">{t('notesHint')}</p>
             </>
           )}
         </>
@@ -185,23 +236,31 @@ function NodeBody(p: BodyProps) {
   }
 }
 
-function Question({ module: m, node, session, picked, onChoose }: BodyProps & { node: QuestionNode }) {
-  const scored = AUDIENCES[m.audience].scored;
+function Choices({ module: m, node, session, picked, onChoose, options }: BodyProps & { node: QuestionNode | TopicNode; options: (AnswerOption | TopicNode['links'][number])[] }) {
+  const { t } = useLanguage();
+  const scored = AUDIENCES[m.audience].scored && node.type === 'question';
   const chosenBefore = new Set(session.steps.filter((s) => s.nodeId === node.id).map((s) => s.optionId));
+  return (
+    <ul className="answers">
+      {options.map((o) => (
+        <li key={o.id}>
+          <button type="button" className="answer" aria-pressed={picked ? picked.id === o.id : undefined} disabled={picked !== null && picked.id !== o.id} onClick={() => onChoose(o)}>
+            <span>{o.label || 'Untitled'}</span>
+            {!scored && chosenBefore.has(o.id) && <span className="was-read">{t('read')}</span>}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Question(p: BodyProps & { node: QuestionNode }) {
+  const { node, picked } = p;
   const best = Math.max(0, ...node.options.map((o) => o.score));
   return (
     <>
       <RichText text={node.prompt} />
-      <ul className="answers">
-        {node.options.map((o) => (
-          <li key={o.id}>
-            <button type="button" className="answer" aria-pressed={picked ? picked.id === o.id : undefined} disabled={picked !== null && picked.id !== o.id} onClick={() => onChoose(o)}>
-              <span>{o.label || 'Untitled answer'}</span>
-              {!scored && chosenBefore.has(o.id) && <span className="was-read">Read</span>}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <Choices {...p} options={node.options} />
       <div role="status">
         {picked?.feedback && (
           <div className={`feedback ${best > 0 && picked.score === best ? 'feedback-best' : ''}`}><RichText text={picked.feedback} /></div>

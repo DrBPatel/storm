@@ -14,24 +14,37 @@ test('library fits a phone, is accessible and offers urgent advice', async ({ pa
   await expect(page.locator('.module-row')).toHaveCount(2);
 });
 
-test('umbilical hernia, parent: every section, start to finish', async ({ page }) => {
-  test.slow();
+test('umbilical hernia, parent: overview, then every page of every branch, then the summary', async ({ page }) => {
+  test.setTimeout(240_000);
   await page.goto('/');
   await page.getByRole('link', { name: 'Umbilical hernia: a guide for parents' }).click();
   await parentScreen(page, 'Umbilical hernia: a guide for parents', ED);
   await press(page, 'Start');
   await expect(page.getByText('Most umbilical hernias don’t need surgery.')).toBeVisible();
-  for (const name of ['What an umbilical hernia is', 'What usually happens', 'Emergency signs']) {
-    await parentScreen(page, name, ED);
-    await next(page);
-  }
-  for (const name of ['No pain, under 4 years', 'No pain, 4 to 5 years', 'No pain, older than 5 years', 'Pain that comes and goes, any age']) {
-    await parentScreen(page, 'Watch and wait, or repair?', ED);
-    await page.getByRole('button', { name }).click();
-    await parentScreen(page, name, ED);
-    await next(page);
-  }
+  await expect(page.getByText('What is an umbilical hernia, and should I be worried?')).toBeVisible();
+
+  const top = 'Umbilical hernia: the overview';
+  const up = (title: string) => press(page, `Back to ${title}`);
+  /** Open each link from a page, check it, and come back by name. */
+  const visit = async (from: string, titles: string[]) => {
+    for (const t of titles) {
+      await h1(page, from);
+      await press(page, t);
+      await parentScreen(page, t, ED);
+      await up(from);
+    }
+  };
+  await parentScreen(page, top, ED);
+  await press(page, 'For your appointment');
+  await parentScreen(page, 'For your appointment', ED);
+  await press(page, 'When is the best time to repair?');
+  await parentScreen(page, 'When is the best time to repair?', ED);
+  await visit('When is the best time to repair?', ['No pain, under 4 years', 'No pain, 4 to 5 years', 'No pain, older than 5 years', 'Pain that comes and goes, any age']);
   await expect(page.locator('.was-read')).toHaveCount(4);
+  await up('For your appointment');
+  await visit('For your appointment', ['What should I look for?']);
+  await press(page, 'How do we decide?');
+  await parentScreen(page, 'How do we decide?', ED);
   await press(page, 'Compare watch and wait with repair');
   await parentScreen(page, 'Compare the options', ED);
 
@@ -41,12 +54,20 @@ test('umbilical hernia, parent: every section, start to finish', async ({ page }
   expect(a.y).toBe(b.y);
   await expect(page.locator('.icons')).toHaveCount(0);
   await expect(page.locator('.no-figure')).toHaveCount(5);
-  await next(page);
+  await up('How do we decide?');
+  await up('For your appointment');
+  await up(top);
 
-  for (const name of ['The operation and anaesthetic', 'Recovery']) {
-    await parentScreen(page, name, ED);
-    await next(page);
+  for (const [hub, pages] of [
+    ['About surgery', ['Getting ready for the day', 'The operation', 'The anaesthetic', 'What can go wrong?']],
+    ['Aftercare', ['Pain relief at home', 'Looking after the wound', 'School, sport and swimming', 'When should I call, and who?']],
+  ] as const) {
+    await press(page, hub);
+    await parentScreen(page, hub, ED);
+    await visit(hub, [...pages]);
+    await up(top);
   }
+  await press(page, 'Make my summary for the appointment');
   await parentScreen(page, 'Questions for the surgeon', ED);
   await page.getByLabel('What happens if we wait?').check();
   await page.getByLabel('Your own questions').fill('Can she swim?');
@@ -55,7 +76,7 @@ test('umbilical hernia, parent: every section, start to finish', async ({ page }
   await page.getByLabel('Having more time to decide').check();
   await next(page);
   await parentScreen(page, 'Your summary for the consultation', ED);
-  for (const t of ['What happens if we wait?', 'Can she swim?', 'Having more time to decide']) await expect(page.getByText(t)).toBeVisible();
+  for (const t of ['What happens if we wait?', 'Can she swim?', 'Having more time to decide', 'School, sport and swimming']) await expect(page.locator('main').getByText(t, { exact: true })).not.toHaveCount(0);
   await expect(page.getByText(/score/i)).toHaveCount(0);
 
   await page.emulateMedia({ media: 'print' });

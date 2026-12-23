@@ -32,6 +32,11 @@ export const findNode = (m: Module, id: Link): ModuleNode | undefined =>
 export function linksOf(node: ModuleNode): { handle: string; target: Link }[] {
   if (node.type === 'outcome') return [];
   if (node.type === 'question') return node.options.map((o) => ({ handle: o.id, target: o.next }));
+  if (node.type === 'topic')
+    return [
+      ...node.links.map((l) => ({ handle: l.id, target: l.next })),
+      ...(node.next !== null || !node.links.length ? [{ handle: 'next', target: node.next }] : []),
+    ];
   return [{ handle: 'next', target: node.next }];
 }
 
@@ -39,6 +44,8 @@ export function withLink(node: ModuleNode, handle: string, target: Link): Module
   if (node.type === 'outcome') return node;
   if (node.type === 'question')
     return { ...node, options: node.options.map((o) => (o.id === handle ? { ...o, next: target } : o)) };
+  if (node.type === 'topic' && handle !== 'next')
+    return { ...node, links: node.links.map((l) => (l.id === handle ? { ...l, next: target } : l)) };
   return { ...node, next: target };
 }
 
@@ -58,13 +65,14 @@ function go(m: Module, s: Session, target: Link, optionId?: string): Session {
 export function advance(m: Module, s: Session): Session {
   const node = findNode(m, s.current);
   if (!node || node.type === 'question' || node.type === 'outcome') return s;
+  if (node.type === 'topic' && node.next === null && node.links.length) return s;
   return go(m, s, node.next);
 }
 
 export function answer(m: Module, s: Session, optionId: string): Session {
   const node = findNode(m, s.current);
-  if (node?.type !== 'question') return s;
-  const option = node.options.find((o) => o.id === optionId);
+  if (node?.type !== 'question' && node?.type !== 'topic') return s;
+  const option = (node.type === 'topic' ? node.links : node.options).find((o) => o.id === optionId);
   return option ? go(m, s, option.next, option.id) : s;
 }
 

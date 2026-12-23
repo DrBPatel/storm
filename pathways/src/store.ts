@@ -3,6 +3,7 @@ import { BUILTINS } from './content';
 import { readStored } from './engine/io';
 import { applyEdit } from './engine/lifecycle';
 import type { Module } from './engine/types';
+import { connectTranslations, dropTranslations } from './translations';
 import { useDb, type Db, type Snapshot } from './host';
 
 const MODULES = 'pathways.modules';
@@ -101,6 +102,7 @@ export function removeModule(id: string) {
   });
   persistModules();
   queue(id);
+  if (!original) dropTranslations(id);
 }
 
 export function saveRecord(r: CompletionRecord) {
@@ -197,6 +199,7 @@ export function connect(): Promise<void> {
     void useDb().then((found) => {
       if (!found) return resolve();
       db = found;
+      connectTranslations(db);
       db.collection(COLLECTION).onSnapshot(
         (s) => { if (!s.metadata.fromCache) { receive(s); resolve(); } },
         () => { set({ synced: false, problem: 'Changes are now saved in this browser only. Reload the page to reconnect.' }); resolve(); },

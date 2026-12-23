@@ -1,4 +1,5 @@
 import { AUDIENCES } from './audiences';
+import { LANGUAGES, type Translation } from './translate';
 import type { AnswerOption, CareOption, Figure, Link, Module, ModuleNode, OutcomeItem, Source } from './types';
 
 type Obj = Record<string, unknown>;
@@ -116,6 +117,32 @@ function node(v: unknown, at: string, sectionKeys: string[]): ModuleNode {
         captions: optional(n.captions, `${at}.captions`),
         next: next(),
       };
+    case 'topic': {
+      const image = n.image === undefined ? undefined : obj(n.image, `${at}.image`);
+      const imageSrc = image && url(image.src, `${at}.image.src`);
+      return {
+        ...base,
+        type: 'topic',
+        body: str(n.body, `${at}.body`, ''),
+        question: optional(n.question, `${at}.question`),
+        covers: optional(n.covers, `${at}.covers`),
+        also: n.also === undefined ? undefined : list(n.also, `${at}.also`).map((x, i) => {
+          const o = obj(x, `${at}.also[${i}]`);
+          if (typeof o.audience !== 'string' || !Object.hasOwn(AUDIENCES, o.audience)) throw new ParseError(`${at}.also[${i}].audience is unknown.`);
+          return { audience: o.audience as Module['audience'], question: str(o.question, `${at}.also[${i}].question`) };
+        }),
+        src: url(n.src, `${at}.src`),
+        captions: optional(n.captions, `${at}.captions`),
+        image: imageSrc ? { src: imageSrc, alt: str(image.alt, `${at}.image.alt`, ''), caption: optional(image.caption, `${at}.image.caption`) } : undefined,
+        imageIdea: optional(n.imageIdea, `${at}.imageIdea`),
+        urgent: n.urgent === true || undefined,
+        links: unique(list(n.links, `${at}.links`).map((l, i) => {
+          const o = obj(l, `${at}.links[${i}]`);
+          return { id: id(o.id, `${at}.links[${i}].id`), label: str(o.label, `${at}.links[${i}].label`, ''), next: link(o.next, `${at}.links[${i}].next`) };
+        }), at),
+        next: next(),
+      };
+    }
     case 'info':
       return { ...base, type: 'info', body: str(n.body, `${at}.body`, ''), urgent: n.urgent === true || undefined, next: next() };
     case 'question':
@@ -209,8 +236,28 @@ function attempt(fn: () => Module): ParseResult {
   }
 }
 
+/** Translations travel inside an exported file. A person's check never does. */
+function translationsIn(v: unknown, moduleId: string): Translation[] {
+  const all = isObj(v) && isObj(v.translations) ? v.translations : {};
+  return Object.entries(all).flatMap(([lang, t]) => (Object.hasOwn(LANGUAGES, lang) ? readTranslation({ ...(isObj(t) ? t : {}), moduleId, lang, checkedBy: undefined }) ?? [] : []));
+}
+export function readTranslation(v: unknown): Translation | null {
+  if (!isObj(v) || typeof v.moduleId !== 'string' || typeof v.lang !== 'string' || !isObj(v.strings)) return null;
+  const strings = Object.fromEntries(
+    Object.entries(v.strings).filter((e): e is [string, { src: string; text: string }] => isObj(e[1]) && typeof e[1].src === 'string' && typeof e[1].text === 'string'),
+  );
+  const c = v.checkedBy;
+  return {
+    moduleId: v.moduleId, lang: v.lang, strings,
+    checkedBy: isObj(c) && typeof c.name === 'string' && typeof c.date === 'string' ? { name: c.name, date: c.date } : undefined,
+    updatedAt: typeof v.updatedAt === 'string' ? v.updatedAt : '',
+  };
+}
+export const importTranslations = (text: string, moduleId: string) => translationsIn(JSON.parse(text), moduleId);
+
 /** A file from outside: always comes in as a draft, whatever it claims. */
 export const importModule = (text: string) => attempt(() => build(JSON.parse(text), false));
 /** Our own saved copy: keeps its review status. */
 export const readStored = (value: unknown) => attempt(() => build(value, true));
-export const exportModule = (m: Module) => JSON.stringify(m, null, 2);
+export const exportModule = (m: Module, translations: Translation[] = []) =>
+  JSON.stringify(translations.length ? { ...m, translations: Object.fromEntries(translations.map((t) => [t.lang, t])) } : m, null, 2);

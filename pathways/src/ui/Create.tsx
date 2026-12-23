@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { go, linkTo } from '../App';
 import { COURSE_ID } from '../content';
 import { AUDIENCES } from '../engine/audiences';
-import { importModule } from '../engine/io';
+import { importModule, importTranslations } from '../engine/io';
 import { blockersFor, validate } from '../engine/validate';
 import { addModule, isBuiltin, isChangedBuiltin, removeModule, useStore } from '../store';
+import { putTranslation } from '../translations';
 import { StatusChip } from './common';
 import { TopBar } from './TopBar';
 
@@ -18,11 +19,14 @@ export function ImportButton({ onError }: { onError: (e: string | null) => void 
           const input = e.currentTarget;
           const file = input.files?.[0];
           if (!file) return;
-          const r = importModule(await file.text());
+          const text = await file.text();
+          const r = importModule(text);
           input.value = '';
           if (!r.ok) return onError(`Couldn’t import ${file.name}. ${r.error}`);
           onError(null);
-          go(linkTo('edit', addModule(r.module).id));
+          const { id } = addModule(r.module);
+          importTranslations(text, id).forEach(putTranslation);
+          go(linkTo('edit', id));
         }}
       />
     </label>

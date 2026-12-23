@@ -27,6 +27,33 @@ export interface InfoNode extends NodeBase {
   next: Link;
 }
 
+export interface TopicLink {
+  id: string;
+  label: string;
+  next: Link;
+}
+
+/** One subject at one depth: a video, a picture and text, then links to go deeper. */
+export interface TopicNode extends NodeBase {
+  type: 'topic';
+  body: string;
+  /** What the clinician answers on camera. Author-only. Empty = no video planned. */
+  question?: string;
+  /** Points to cover on camera, one per line. Author-only. */
+  covers?: string;
+  /** Extra questions to film in the same sitting, for other audiences. Author-only. */
+  also?: { audience: AudienceId; question: string }[];
+  src?: string;
+  captions?: string;
+  image?: { src: string; alt: string; caption?: string };
+  /** What picture would help. Author-only until the picture exists. */
+  imageIdea?: string;
+  urgent?: boolean;
+  links: TopicLink[];
+  /** Where to return to. The top page has none. */
+  next: Link;
+}
+
 export interface AnswerOption {
   id: string;
   label: string;
@@ -98,6 +125,7 @@ export interface OutcomeNode extends NodeBase {
 }
 
 export type ModuleNode =
+  | TopicNode
   | VideoNode
   | InfoNode
   | QuestionNode

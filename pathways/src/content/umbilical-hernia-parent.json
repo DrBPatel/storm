@@ -6,7 +6,7 @@
   "title": "Umbilical hernia: a guide for parents",
   "topic": "Paediatric umbilical hernia",
   "audience": "parent",
-  "goal": "Understand umbilical hernias, compare the options and prepare for the consultation.",
+  "goal": "Understand umbilical hernias, choose what you want to know more about, and prepare for the appointment.",
   "provenance": "Clinical position: A/Prof Patel. The comparison page was drafted from published sources by AI and has not been checked. All DRAFT until he approves it.",
   "urgentCare": {
     "heading": "When to go to the emergency department",
@@ -24,100 +24,116 @@
     ],
     "action": "Go to the emergency department now. Don’t wait for an appointment."
   },
-  "startId": "what",
+  "startId": "overview",
   "nodes": [
     {
-      "id": "what",
-      "type": "video",
-      "title": "What an umbilical hernia is",
-      "script": "Most umbilical hernias don’t need surgery. That is the most important thing to take from this guide.\n\n[CLINICIAN TO COMPLETE: plain-language description of an umbilical hernia and what parents may notice]",
-      "next": "usual"
-    },
-    {
-      "id": "usual",
-      "type": "video",
-      "title": "What usually happens",
-      "script": "Most umbilical hernias don’t need surgery.\n\n[CLINICIAN TO COMPLETE: what usually happens over time, and the source]",
-      "next": "urgent"
-    },
-    {
-      "id": "urgent",
-      "type": "info",
-      "title": "Emergency signs",
-      "body": "",
-      "urgent": true,
-      "next": "choose"
-    },
-    {
-      "id": "choose",
-      "type": "question",
-      "title": "Watch and wait, or repair?",
-      "prompt": "Choose what you would like to read. You can come back and read as many sections as you want.\n\nThis guide can’t tell you which section fits your child. If you’re not sure, ask your doctor.",
-      "options": [
+      "id": "overview",
+      "type": "topic",
+      "title": "Umbilical hernia: the overview",
+      "body": "Most umbilical hernias don’t need surgery. That is the most important thing to take from this guide.\n\n[CLINICIAN TO COMPLETE: plain-language description of an umbilical hernia and what parents may notice]\n\n[CLINICIAN TO COMPLETE: what usually happens over time, and the source]",
+      "question": "What is an umbilical hernia, and should I be worried?",
+      "covers": "What it is, in the words you use in clinic\nWhat parents usually notice\nWhat usually happens over time\nMost umbilical hernias don’t need surgery\nWhat they can explore next",
+      "also": [
         {
-          "id": "u4",
-          "label": "No pain, under 4 years",
-          "next": "under4",
-          "score": 0,
-          "tags": []
+          "audience": "gp",
+          "question": "What do you want a GP to work out at the first visit?"
         },
         {
-          "id": "f5",
-          "label": "No pain, 4 to 5 years",
-          "next": "fourfive",
-          "score": 0,
-          "tags": []
-        },
-        {
-          "id": "o5",
-          "label": "No pain, older than 5 years",
-          "next": "older",
-          "score": 0,
-          "tags": []
-        },
-        {
-          "id": "pain",
-          "label": "Pain that comes and goes, any age",
-          "next": "pain",
-          "score": 0,
-          "tags": []
-        },
-        {
-          "id": "cmp",
-          "label": "Compare watch and wait with repair",
-          "next": "compare",
-          "score": 0,
-          "tags": []
+          "audience": "student",
+          "question": "What is the anatomy, and how does an umbilical hernia form?"
         }
-      ]
+      ],
+      "imageIdea": "A simple drawing of a belly button with and without a hernia",
+      "links": [
+        {
+          "id": "appointment",
+          "label": "For your appointment",
+          "next": "appointment"
+        },
+        {
+          "id": "surgery",
+          "label": "About surgery",
+          "next": "surgery"
+        },
+        {
+          "id": "aftercare",
+          "label": "Aftercare",
+          "next": "aftercare"
+        },
+        {
+          "id": "ask",
+          "label": "Make my summary for the appointment",
+          "next": "ask"
+        }
+      ],
+      "next": null
     },
     {
-      "id": "under4",
-      "type": "info",
-      "title": "No pain, under 4 years",
-      "body": "The approach for this group is to watch and wait.\n\n[CLINICIAN TO COMPLETE: what watching involves, who checks the hernia and how often]",
-      "next": "choose"
+      "id": "appointment",
+      "type": "topic",
+      "title": "For your appointment",
+      "body": "You don’t need to decide anything before you come. These pages help you know what to ask.\n\n[CLINICIAN TO COMPLETE: what happens at the appointment, and what to bring]",
+      "question": "What happens at the appointment, and how can I prepare?",
+      "covers": "What you ask and what you check\nWhat to bring, and who should come\nWhat they can expect to leave with",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "What do you need in a referral letter?"
+        },
+        {
+          "audience": "student",
+          "question": "How do you take the history and examine the child?"
+        }
+      ],
+      "links": [
+        {
+          "id": "decide",
+          "label": "How do we decide?",
+          "next": "decide"
+        },
+        {
+          "id": "timing",
+          "label": "When is the best time to repair?",
+          "next": "timing"
+        },
+        {
+          "id": "look",
+          "label": "What should I look for?",
+          "next": "look"
+        },
+        {
+          "id": "ask",
+          "label": "Questions to ask the surgeon",
+          "next": "ask"
+        }
+      ],
+      "next": "overview"
     },
     {
-      "id": "fourfive",
-      "type": "info",
-      "title": "No pain, 4 to 5 years",
-      "body": "If the hernia is still there at this age and there is no pain, repair is optional. It is the family’s choice.\n\nNot having surgery is a valid outcome.\n\n[CLINICIAN TO COMPLETE: anything else families should weigh up at this age]",
-      "next": "choose"
-    },
-    {
-      "id": "older",
-      "type": "info",
-      "title": "No pain, older than 5 years",
-      "body": "If you have concerns about the hernia, repair can be offered. The surgeon can go through the benefits and risks with you, to help you decide.\n\n[CLINICIAN TO COMPLETE: what happens if the family has no concerns, including any follow-up]",
-      "next": "choose"
-    },
-    {
-      "id": "pain",
-      "type": "info",
-      "title": "Pain that comes and goes, any age",
-      "body": "If the pain is mild and the lump goes back in, arrange an appointment with a surgeon. Repair can be offered at any age.\n\nYou know your child. If they seem to be in severe pain, if they are inconsolable despite your usual ways of calming them, or if you’re worried that the pain is severe, take them to the emergency department.\n\nIf you need help while you wait for the appointment, the usual order is:\n- Your GP\n- A GP urgent care clinic\n- The emergency department\n\nIf you call the surgeon’s office, they will give you the same advice. You can also ring other surgeons to ask if one can see your child sooner.\n\nSome signs mean you should skip these steps and go straight to the emergency department:\n- The lump is hard\n- The lump is tender, unless the pain is mild and the lump goes back in\n- The lump is discoloured\n- The lump won’t go back in\n- Your child has severe pain, because it could be something else that is serious\n- Your child is inconsolable, even with your usual ways of calming them\n- You are worried that your child’s pain is severe\n- Your child is vomiting\n- Your child has a swollen belly\n\nIf any of these is true: go to the emergency department now. Don’t wait for an appointment.",
-      "next": "choose"
+      "id": "decide",
+      "type": "topic",
+      "title": "How do we decide?",
+      "body": "You and the surgeon go through the benefits and risks together. What matters to your family is part of the decision.\n\nThe next page shows both options side by side.",
+      "question": "How do we decide between waiting and repair?",
+      "covers": "How you take a family through the benefits and risks\nWhat families tell you matters to them\nNot having surgery can be a valid outcome\nWhat happens if they aren’t sure yet",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "How should a GP talk about the options before the family sees you?"
+        },
+        {
+          "audience": "student",
+          "question": "How do you share this decision with a family, step by step?"
+        }
+      ],
+      "links": [
+        {
+          "id": "compare",
+          "label": "Compare watch and wait with repair",
+          "next": "compare"
+        }
+      ],
+      "next": "appointment"
     },
     {
       "id": "compare",
@@ -222,21 +238,309 @@
           }
         }
       ],
-      "next": "operation"
+      "next": "decide"
+    },
+    {
+      "id": "timing",
+      "type": "topic",
+      "title": "When is the best time to repair?",
+      "body": "It depends on your child’s age and whether there is pain. Choose what you’d like to read.\n\nThis guide can’t tell you which page fits your child. If you’re not sure, ask your doctor.",
+      "question": "When is the best time to repair an umbilical hernia?",
+      "covers": "Why age matters\nWhat changes if there is pain\nWhat waiting looks like, and who keeps an eye on it\nWhat you tell families of older children who have no concerns",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "When should a GP refer at each age, and how urgently?"
+        },
+        {
+          "audience": "student",
+          "question": "Why does the child’s age change the plan?"
+        }
+      ],
+      "links": [
+        {
+          "id": "under4",
+          "label": "No pain, under 4 years",
+          "next": "under4"
+        },
+        {
+          "id": "fourfive",
+          "label": "No pain, 4 to 5 years",
+          "next": "fourfive"
+        },
+        {
+          "id": "older",
+          "label": "No pain, older than 5 years",
+          "next": "older"
+        },
+        {
+          "id": "pain",
+          "label": "Pain that comes and goes, any age",
+          "next": "pain"
+        }
+      ],
+      "next": "appointment"
+    },
+    {
+      "id": "under4",
+      "type": "topic",
+      "title": "No pain, under 4 years",
+      "body": "The approach for this group is to watch and wait.\n\n[CLINICIAN TO COMPLETE: what watching involves, who checks the hernia and how often]",
+      "also": [],
+      "links": [],
+      "next": "timing"
+    },
+    {
+      "id": "fourfive",
+      "type": "topic",
+      "title": "No pain, 4 to 5 years",
+      "body": "If the hernia is still there at this age and there is no pain, repair is optional. It is the family’s choice.\n\nNot having surgery is a valid outcome.\n\n[CLINICIAN TO COMPLETE: anything else families should weigh up at this age]",
+      "also": [],
+      "links": [],
+      "next": "timing"
+    },
+    {
+      "id": "older",
+      "type": "topic",
+      "title": "No pain, older than 5 years",
+      "body": "If you have concerns about the hernia, repair can be offered. The surgeon can go through the benefits and risks with you, to help you decide.\n\n[CLINICIAN TO COMPLETE: what happens if the family has no concerns, including any follow-up]",
+      "also": [],
+      "links": [],
+      "next": "timing"
+    },
+    {
+      "id": "pain",
+      "type": "topic",
+      "title": "Pain that comes and goes, any age",
+      "body": "If the pain is mild and the lump goes back in, arrange an appointment with a surgeon. Repair can be offered at any age.\n\nYou know your child. If they seem to be in severe pain, if they are inconsolable despite your usual ways of calming them, or if you’re worried that the pain is severe, take them to the emergency department.\n\nIf you need help while you wait for the appointment, the usual order is:\n- Your GP\n- A GP urgent care clinic\n- The emergency department\n\nIf you call the surgeon’s office, they will give you the same advice. You can also ring other surgeons to ask if one can see your child sooner.\n\nSome signs mean you should skip these steps and go straight to the emergency department:\n- The lump is hard\n- The lump is tender, unless the pain is mild and the lump goes back in\n- The lump is discoloured\n- The lump won’t go back in\n- Your child has severe pain, because it could be something else that is serious\n- Your child is inconsolable, even with your usual ways of calming them\n- You are worried that your child’s pain is severe\n- Your child is vomiting\n- Your child has a swollen belly\n\nIf any of these is true: go to the emergency department now. Don’t wait for an appointment.",
+      "question": "What if the pain comes and goes?",
+      "covers": "Mild pain, and the lump goes back in: what to do\nHow you tell parents to judge severe pain\nWhen to stop waiting and go to emergency",
+      "also": [],
+      "links": [],
+      "next": "timing"
+    },
+    {
+      "id": "look",
+      "type": "topic",
+      "title": "What should I look for?",
+      "body": "You know your child. If you’re worried that the pain is severe, take them to the emergency department.\n\nIf the pain is mild and the lump goes back in, arrange an appointment with a surgeon.\n\nIf you need help while you wait for the appointment, the usual order is:\n- Your GP\n- A GP urgent care clinic\n- The emergency department\n\nIf you call the surgeon’s office, they will give you the same advice. You can also ring other surgeons to ask if one can see your child sooner.\n\nThe emergency signs at the top of this page are different. Skip these steps and go straight to the emergency department.",
+      "question": "What should I look for at home, and when should I go to emergency?",
+      "covers": "The emergency signs, one at a time\nYou know your child: what severe pain can look like\nMild pain, and the lump goes back in: what to do\nGP, GP urgent care clinic, then emergency department",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "Which signs should make a GP send the child straight to emergency?"
+        },
+        {
+          "audience": "student",
+          "question": "What else could cause a painful lump or tummy pain in this child?"
+        }
+      ],
+      "imageIdea": "Pictures of a soft lump and a lump that needs emergency care, with consent",
+      "urgent": true,
+      "links": [],
+      "next": "appointment"
+    },
+    {
+      "id": "surgery",
+      "type": "topic",
+      "title": "About surgery",
+      "body": "These pages are for families who want to know what repair involves. Reading them doesn’t commit you to anything.\n\n[CLINICIAN TO COMPLETE: short outline of the day]",
+      "question": "If we choose repair, what happens from start to finish?",
+      "covers": "The day in order: arriving, theatre, waking up, going home\nHow long each part takes\nWhere parents can be, and when",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "What should a GP tell a family who has chosen repair?"
+        },
+        {
+          "audience": "student",
+          "question": "What are the steps of the repair, and why each one?"
+        }
+      ],
+      "links": [
+        {
+          "id": "prepare",
+          "label": "Getting ready for the day",
+          "next": "prepare"
+        },
+        {
+          "id": "operation",
+          "label": "The operation",
+          "next": "operation"
+        },
+        {
+          "id": "anaesthetic",
+          "label": "The anaesthetic",
+          "next": "anaesthetic"
+        },
+        {
+          "id": "problems",
+          "label": "What can go wrong?",
+          "next": "problems"
+        }
+      ],
+      "next": "overview"
+    },
+    {
+      "id": "prepare",
+      "type": "topic",
+      "title": "Getting ready for the day",
+      "body": "[CLINICIAN TO COMPLETE: fasting, medicines, what to bring, and what to do if the child is unwell]",
+      "question": "How do we get ready for the day of surgery?",
+      "covers": "Eating and drinking beforehand\nRegular medicines\nWhat to do if my child gets sick just before\nHow to explain it to my child",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "What should a GP check or flag before surgery?"
+        }
+      ],
+      "links": [],
+      "next": "surgery"
     },
     {
       "id": "operation",
-      "type": "video",
-      "title": "The operation and anaesthetic",
-      "script": "This section is for families who want to know what repair involves. Watching it doesn’t commit you to anything.\n\n[CLINICIAN TO COMPLETE: what happens before, during and straight after the operation]\n\n[CLINICIAN TO COMPLETE: type of anaesthetic, its risks, and who parents can ask about it]",
-      "next": "recovery"
+      "type": "topic",
+      "title": "The operation",
+      "body": "[CLINICIAN TO COMPLETE: what happens during the operation, and how the belly button may look afterwards]",
+      "question": "What do you do during the operation?",
+      "covers": "Where the cut is, and how you close the opening\nHow long it takes\nWhat the belly button looks like afterwards\nWho does the operation",
+      "also": [
+        {
+          "audience": "student",
+          "question": "Which layers do you find and close, and what do you take care to avoid?"
+        }
+      ],
+      "imageIdea": "A drawing of where the cut is and how the opening is closed",
+      "links": [],
+      "next": "surgery"
     },
     {
-      "id": "recovery",
-      "type": "video",
-      "title": "Recovery",
-      "script": "[CLINICIAN TO COMPLETE: pain relief, wound care, and return to school, sport and swimming]\n\n[CLINICIAN TO COMPLETE: what to watch for after the operation, and who to call]",
-      "next": "ask"
+      "id": "anaesthetic",
+      "type": "topic",
+      "title": "The anaesthetic",
+      "body": "[CLINICIAN TO COMPLETE: type of anaesthetic, its risks, and who parents can ask about it]",
+      "question": "What should I know about the anaesthetic?",
+      "covers": "What type it is, and who gives it\nWhether a parent can be there\nThe risks you talk about\nWho to ask if I’m worried",
+      "also": [
+        {
+          "audience": "student",
+          "question": "What does the surgical team discuss with the anaesthetist beforehand?"
+        }
+      ],
+      "links": [],
+      "next": "surgery"
+    },
+    {
+      "id": "problems",
+      "type": "topic",
+      "title": "What can go wrong?",
+      "body": "[CLINICIAN TO COMPLETE: problems that can happen, and what the team does about each]\n\nThe comparison page shows how likely each problem is, once the figures are confirmed.",
+      "question": "What can go wrong with surgery, how often, and what would you do about it?",
+      "covers": "Common, minor problems\nRare, serious problems\nThe hernia coming back\nUse numbers only if you have the source",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "Which problems after surgery can a GP manage, and which come back to you?"
+        },
+        {
+          "audience": "student",
+          "question": "What are the complications, and how do you prevent and treat each one?"
+        }
+      ],
+      "links": [],
+      "next": "surgery"
+    },
+    {
+      "id": "aftercare",
+      "type": "topic",
+      "title": "Aftercare",
+      "body": "[CLINICIAN TO COMPLETE: what is normal in the first few days, and follow-up]",
+      "question": "What will the first few days at home be like?",
+      "covers": "What is normal\nWhat usually surprises parents\nWhen you see them again",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "What should a GP look for if the family comes in after surgery?"
+        },
+        {
+          "audience": "student",
+          "question": "What does normal recovery look like?"
+        }
+      ],
+      "links": [
+        {
+          "id": "relief",
+          "label": "Pain relief at home",
+          "next": "relief"
+        },
+        {
+          "id": "wound",
+          "label": "Looking after the wound",
+          "next": "wound"
+        },
+        {
+          "id": "activity",
+          "label": "School, sport and swimming",
+          "next": "activity"
+        },
+        {
+          "id": "call",
+          "label": "When should I call, and who?",
+          "next": "call"
+        }
+      ],
+      "next": "overview"
+    },
+    {
+      "id": "relief",
+      "type": "topic",
+      "title": "Pain relief at home",
+      "body": "[CLINICIAN TO COMPLETE: pain relief after surgery. No doses unless a clinician supplies them with a source]",
+      "question": "How do I manage my child’s pain at home?",
+      "covers": "What you usually suggest, and for how long\nWhat to do if it isn’t working",
+      "also": [],
+      "links": [],
+      "next": "aftercare"
+    },
+    {
+      "id": "wound",
+      "type": "topic",
+      "title": "Looking after the wound",
+      "body": "[CLINICIAN TO COMPLETE: dressings, bathing and normal healing]",
+      "question": "How do I look after the wound?",
+      "covers": "Dressings\nBaths and showers\nWhat normal healing looks like",
+      "also": [],
+      "imageIdea": "A photo of a wound that is healing normally, with consent",
+      "links": [],
+      "next": "aftercare"
+    },
+    {
+      "id": "activity",
+      "type": "topic",
+      "title": "School, sport and swimming",
+      "body": "[CLINICIAN TO COMPLETE: return to school, sport and swimming]",
+      "question": "When can my child go back to school, sport and swimming?",
+      "covers": "School or childcare\nSport and rough play\nSwimming",
+      "also": [],
+      "links": [],
+      "next": "aftercare"
+    },
+    {
+      "id": "call",
+      "type": "topic",
+      "title": "When should I call, and who?",
+      "body": "[CLINICIAN TO COMPLETE: what to watch for after the operation, and who to call in and after hours]",
+      "question": "After surgery, what should make me call, and who do I call?",
+      "covers": "Signs to call about\nSigns to go to emergency\nWho to call in hours and after hours",
+      "also": [
+        {
+          "audience": "gp",
+          "question": "When should a GP call you after a repair?"
+        }
+      ],
+      "links": [],
+      "next": "aftercare"
     },
     {
       "id": "ask",

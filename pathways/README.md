@@ -27,7 +27,9 @@ To try it on your phone, run `npm run dev -- --host` and open the network addres
 
 ## What's in it
 
-- **Modules**: umbilical hernia and antenatal hydronephrosis, each with a parent and a GP version.
+- **Modules**: umbilical hernia and antenatal hydronephrosis, each with a parent and a GP version. The hernia parent module is built from topic pages: an overview, then branches for the appointment, surgery and aftercare. The others still use the earlier layout.
+- **Filming list** (in the editor): the interview questions, in order. A clip added there goes straight onto its page. The same questions are in [INTERVIEW.md](INTERVIEW.md).
+- **Languages** (a tab in the editor): translate every line, including buttons, emergency signs and captions.
 - **Create > Start the wizard**: audience, goal, outcomes, branches, scripts, then a playable draft.
 - **Create > Edit a module**: the node map, forms, preview, checks, import and export.
 - **Create > Take the short course**: how to make a module, built as a module.
@@ -40,16 +42,26 @@ To try it on your phone, run `npm run dev -- --host` and open the network addres
 
 An imported file always arrives as a draft, because a file can claim any status. To ship a module to everyone, put its exported JSON in `src/content/` and rebuild. Files there keep their review status.
 
-## Add a video
+## Add a video or picture
 
-Put the file in `public/videos/` and enter `videos/name.mp4` as the video link, or use a direct `https://` link. Paste WebVTT captions into the Captions box. YouTube and Vimeo page links don't work.
+In the hosted copy, use **Add video** or **Add picture**. Files must be under 32 MB, and videos must be MP4 or WebM.
+
+When you run it yourself, put the file in `public/videos/` and enter `videos/name.mp4` as the video link, or use a direct `https://` link. Paste WebVTT captions into the Captions box. YouTube and Vimeo page links don't work.
+
+## Translate a module
+
+1. In the editor, open **Languages** and start a language.
+2. Type each line, or in the hosted copy choose **Draft with Claude**.
+3. Have someone who reads the language check every line and mark it as checked.
+
+If the English changes later, that line shows in English until its translation is updated, and the language needs checking again.
 
 ## Status rules
 
 | To reach | Must have |
 | --- | --- |
 | Clinician reviewed | No dead ends or unreachable nodes, no `[CLINICIAN TO COMPLETE]` gaps, every figure with a source and review date, no figures loose in text, balanced options, emergency advice (parents), a named reviewer |
-| Published | All of that, plus a video and captions for every video node |
+| Published | All of that, plus a video and captions for every video node and every topic page with an interview question. Only checked languages are offered |
 
 Changing the content of a reviewed or published module returns it to draft. Moving nodes on the map doesn't.
 

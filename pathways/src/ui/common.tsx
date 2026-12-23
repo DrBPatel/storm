@@ -1,5 +1,6 @@
 import { useId, useRef, type ReactNode } from 'react';
 import type { Module, Status } from '../engine/types';
+import { useLanguage } from './language';
 
 /** Paragraphs, "- " bullets, and highlighted clinician gaps. Nothing else. */
 export function RichText({ text }: { text: string }) {
@@ -45,11 +46,12 @@ export const StatusChip = ({ status }: { status: Status }) => (
 );
 
 export function DraftBanner({ module: m }: { module: Module }) {
+  const { t } = useLanguage();
   if (m.status === 'published') return null;
   return (
     <p className="draft-banner">
       {m.status === 'draft' ? (
-        <><strong>DRAFT</strong> Not clinically approved. Don’t use for care.</>
+        <><strong>{t('draft')}</strong> {t('draftNote')}</>
       ) : (
         <><strong>NOT PUBLISHED</strong> Reviewed by {m.review?.reviewer}, waiting to be published.</>
       )}
@@ -71,9 +73,10 @@ export function UrgentAdvice({ module: m, heading: H = 'h2' }: { module: Module;
 }
 
 /** Opens over the current screen, so nobody loses their place. */
-export function UrgentButton({ module: m, label = 'Emergency signs' }: { module: Module; label?: string }) {
+export function UrgentButton({ module: m }: { module: Module }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const { t } = useLanguage();
   if (!m.urgentCare) return null;
   return (
     <>
@@ -85,12 +88,12 @@ export function UrgentButton({ module: m, label = 'Emergency signs' }: { module:
           ref.current?.showModal();
         }}
       >
-        {label}
+        {t('emergency')}
       </button>
       <dialog ref={ref} className="sheet" aria-labelledby={titleId}>
         <h2 id={titleId}>{m.urgentCare.heading}</h2>
         <UrgentAdvice module={m} heading={null} />
-        <button type="button" className="btn btn-primary" onClick={() => ref.current?.close()}>Close and go back</button>
+        <button type="button" className="btn btn-primary" onClick={() => ref.current?.close()}>{t('close')}</button>
       </dialog>
     </>
   );

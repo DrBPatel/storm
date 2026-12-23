@@ -173,7 +173,7 @@ test('preview keeps emergency signs working inside the editor', async ({ page })
   await press(page, 'Preview');
   await press(page, 'Emergency signs');
   await press(page, 'Close and go back');
-  await h1(page, 'What an umbilical hernia is');
+  await h1(page, 'Umbilical hernia: the overview');
 });
 
 test('real video gets a captions track, and falls back to the script if it fails', async ({ page }) => {

@@ -45,6 +45,11 @@ Not found in a source, so check these most carefully: "Bowel is much less likely
 
 ## Product
 
+- **Topic pages replaced the single path** in the hernia parent module, at A/Prof Patel's request. Each page has a video, a picture, text and links to go deeper. Every page under a topic returns to it by name.
+- **The approved wording moved across unchanged.** "What usually happens" is now a gap on the overview. The surgery and recovery gaps were split across their own pages.
+- **Interview questions, points to cover and picture ideas are AI-written** and need his edit. They appear on drafts as placeholders, never in a published module.
+- **GP and student questions sit on the same filming list**, so one sitting covers all three. GP questions focus on referral. Those modules aren't rebuilt yet.
+- **The three "no pain" age pages have no video of their own**, because the page above them covers timing. Add an interview question to any of them to put it on the filming list.
 - **"Finish with what matters to you"**: the hernia path runs questions for the surgeon, then what matters, then the summary.
 - **Two node types were added to the four requested**: Compare options (the risk-benefit node) and Checklist. Both work in any module.
 - **Scores count the first answer** to a question and only questions the person saw. Going back undoes an answer, so scores are for learning, not assessment.
@@ -52,6 +57,15 @@ Not found in a source, so check these most carefully: "Bowel is much less likely
 - **Unreachable nodes and dead ends block review.** Missing videos and captions block publishing only.
 - **The wizard makes one question.** Add more in the editor.
 - **The training course is a student module**, because mastery and topics to review suit it. Its umbrella example uses made-up numbers and says so.
+
+## Translation
+
+- **A line whose English has changed goes back to English** rather than show old advice.
+- **Unchecked translations carry a warning**, in that language and in English. Published modules don't offer them.
+- **Claude's drafts are rejected line by line** if a number or a clinician gap changed. That catches numbers, not meaning. A person still has to read it.
+- **Checking is on trust**, like clinical review: anyone can type a name.
+- **The parent's summary shows ticked items in English as well**, so the surgeon can read them.
+- **Videos are translated by captions**, not dubbed. Draft banners for reviewed modules and the module library stay in English.
 
 ## Design
 

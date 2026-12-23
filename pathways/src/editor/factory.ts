@@ -1,9 +1,10 @@
 import { AUDIENCES } from '../engine/audiences';
 import { linksOf } from '../engine/engine';
-import type { AnswerOption, AudienceId, CareOption, Figure, Link, Module, ModuleNode, NodeType, Source, UrgentCare } from '../engine/types';
+import type { AnswerOption, AudienceId, CareOption, Figure, Link, Module, ModuleNode, NodeType, Source, TopicLink, UrgentCare } from '../engine/types';
 import { GAP } from '../engine/validate';
 
 export const NODE_LABEL: Record<NodeType, string> = {
+  topic: 'Topic',
   video: 'Video',
   question: 'Question',
   info: 'Info',
@@ -17,6 +18,7 @@ export const newId = () => crypto.randomUUID().slice(0, 8);
 export const emptySource = (): Source => ({ citation: '', reviewDate: '' });
 export const newFigure = (): Figure => ({ id: newId(), label: '', per100: null, source: emptySource() });
 export const newAnswer = (label = '', next: Link = null): AnswerOption => ({ id: newId(), label, next, score: 0, tags: [] });
+export const newLink = (label = '', next: Link = null): TopicLink => ({ id: newId(), label, next });
 export const newCareOption = (name = ''): CareOption => ({
   id: newId(), name, summary: '', benefits: [], risks: [], likelihoods: [newFigure()], ifWeWait: '', source: emptySource(),
 });
@@ -27,6 +29,7 @@ export const defaultUrgentCare = (): UrgentCare => ({
 export function newNode(type: NodeType, audience: AudienceId, title = `New ${NODE_LABEL[type].toLowerCase()}`): ModuleNode {
   const base = { id: newId(), title };
   switch (type) {
+    case 'topic': return { ...base, type, body: '', links: [], next: null };
     case 'video': return { ...base, type, script: '', next: null };
     case 'info': return { ...base, type, body: '', next: null };
     case 'question': return { ...base, type, prompt: '', options: [newAnswer('First answer'), newAnswer('Second answer')] };
@@ -63,7 +66,7 @@ export function autoLayout(m: Module): Module {
   for (const d of [...rows.keys()].sort((a, b) => a - b)) {
     const line = rows.get(d)!;
     line.forEach((n, i) => at.set(n.id, { x: (i - (line.length - 1) / 2) * 260, y }));
-    y += 130 + 30 * Math.max(0, ...line.map((n) => (n.type === 'question' ? n.options.length : 0)));
+    y += 130 + 30 * Math.max(0, ...line.map((n) => (n.type === 'question' ? n.options.length : n.type === 'topic' ? n.links.length : 0)));
   }
   return { ...m, nodes: m.nodes.map((n) => ({ ...n, position: at.get(n.id) })) };
 }

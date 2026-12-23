@@ -21,7 +21,7 @@ export interface Issue {
   blocks?: 'reviewed' | 'published';
 }
 
-const NON_PROSE = new Set(['id', 'type', 'next', 'src', 'captions', 'url', 'citation', 'reviewDate', 'position', 'tags', 'tag']);
+const NON_PROSE = new Set(['id', 'type', 'next', 'src', 'captions', 'url', 'citation', 'reviewDate', 'position', 'tags', 'tag', 'question', 'covers', 'also', 'imageIdea']);
 
 /** Every human-readable string in a value. */
 export function prose(value: unknown): string[] {
@@ -108,8 +108,8 @@ export function validate(m: Module): Issue[] {
       flag(
         'reviewed',
         'dead-end',
-        n.type === 'question'
-          ? `Dead end: ${open.length === 1 ? '1 answer leads' : `${open.length} answers lead`} nowhere.`
+        n.type === 'question' || (n.type === 'topic' && n.links.length)
+          ? `Dead end: ${open.length === 1 ? '1 link leads' : `${open.length} links lead`} nowhere.`
           : 'Dead end: choose what comes next.',
       );
     // A closed loop. If an open link further on explains it, that node is already flagged.
@@ -141,6 +141,16 @@ export function validate(m: Module): Issue[] {
         else if (isBlank(n.captions)) flag('published', 'no-captions', 'This video has no captions.');
         else if (!n.captions!.trimStart().startsWith('WEBVTT'))
           flag('published', 'bad-captions', 'Captions must be WebVTT text, starting with WEBVTT.');
+        break;
+      case 'topic':
+        if (isBlank(n.body) && !(n.urgent && m.urgentCare)) flag('reviewed', 'empty', 'This page has no text.');
+        if (n.links.some((l) => isBlank(l.label))) flag('reviewed', 'empty', 'A link has no text.');
+        if (isBlank(n.src)) {
+          if (!isBlank(n.question)) flag('published', 'missing-video', 'Missing video: it is on the filming list.');
+        } else if (isBlank(n.captions)) flag('published', 'no-captions', 'This video has no captions.');
+        else if (!n.captions!.trimStart().startsWith('WEBVTT')) flag('published', 'bad-captions', 'Captions must be WebVTT text, starting with WEBVTT.');
+        if (n.image && isBlank(n.image.alt)) flag('reviewed', 'no-alt', 'Describe the picture for people who can’t see it.');
+        if (!n.image && !isBlank(n.imageIdea)) flag(undefined, 'no-picture', 'A picture is planned but not added.');
         break;
       case 'info':
         if (isBlank(n.body) && !(n.urgent && m.urgentCare)) flag('reviewed', 'empty', 'This page has no text.');

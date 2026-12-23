@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTINS, COURSE_ID } from '../src/content';
 import { AUDIENCES } from '../src/engine/audiences';
-import { linksOf } from '../src/engine/engine';
+import { interviewText } from '../src/engine/interview';
 import { figureProblem, prose, validate } from '../src/engine/validate';
 
 const byId = (id: string) => BUILTINS.find((m) => m.id === id)!;
@@ -15,7 +15,7 @@ describe('built-in modules', () => {
 
   it.each(BUILTINS.map((m) => [m.id, m] as const))('%s is a draft with no structural faults', (_, m) => {
     expect(m.status).toBe('draft');
-    const content = ['gap', 'no-source', 'figure', 'missing-video'];
+    const content = ['gap', 'no-source', 'figure', 'missing-video', 'no-picture'];
     expect(validate(m).filter((i) => !content.includes(i.code))).toEqual([]);
   });
 
@@ -69,13 +69,23 @@ describe('umbilical hernia clinical position', () => {
     expect(gp).toContain('Inconsolable, despite');
     expect(gp).toContain('Severe pain, because it could be something else that is serious');
   });
-  it('follows the requested parent order', () => {
-    const order = ['what'];
-    for (let id = 'what'; id !== 'end'; ) {
-      const node = parent.nodes.find((n) => n.id === id)!;
-      id = linksOf(node).at(-1)!.target!;
-      order.push(id);
+  it('starts with the overview, then branches into appointment, surgery and aftercare', () => {
+    const links = (id: string) => { const n = parent.nodes.find((x) => x.id === id)!; return n.type === 'topic' ? n.links.map((l) => l.next) : []; };
+    expect(parent.startId).toBe('overview');
+    expect(links('overview')).toEqual(['appointment', 'surgery', 'aftercare', 'ask']);
+    expect(links('appointment')).toEqual(['decide', 'timing', 'look', 'ask']);
+    expect(links('timing')).toEqual(['under4', 'fourfive', 'older', 'pain']);
+    // Every page returns to the page that links to it.
+    for (const n of parent.nodes) if (n.type === 'topic') for (const l of n.links) {
+      const child = parent.nodes.find((x) => x.id === l.next)!;
+      if (child.type === 'topic' || child.type === 'riskBenefit') expect(child.next).toBe(n.id);
     }
-    expect(order).toEqual(['what', 'usual', 'urgent', 'choose', 'compare', 'operation', 'recovery', 'ask', 'matters', 'end']);
+  });
+  it('shows the emergency signs on the page about what to look for', () => {
+    expect(parent.nodes.find((n) => n.id === 'look')).toMatchObject({ urgent: true });
+    expect(text('look')).toContain('go straight to the emergency department');
+  });
+  it('keeps the interview questions document up to date', async () => {
+    await expect(interviewText(parent)).toMatchFileSnapshot('../INTERVIEW.md');
   });
 });

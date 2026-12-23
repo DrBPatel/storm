@@ -1,8 +1,9 @@
-import { AUDIENCES } from '../engine/audiences';
+import { AUDIENCES, AUDIENCE_IDS } from '../engine/audiences';
 import { isSafeUrl } from '../engine/io';
-import type { CareOption, Link, Module, ModuleNode, OutcomeItem, Source } from '../engine/types';
-import { NODE_LABEL, newAnswer, newCareOption, newFigure } from './factory';
+import type { AudienceId, CareOption, Link, Module, ModuleNode, OutcomeItem, Source } from '../engine/types';
+import { NODE_LABEL, newAnswer, newCareOption, newFigure, newLink } from './factory';
 import { Check, Group, Lines, Num, Pick, Text } from './fields';
+import { CaptionsField, MediaField } from './Media';
 
 type Patch = (n: ModuleNode) => void;
 
@@ -72,11 +73,49 @@ export function NodeForm({ module: m, node: n, onChange }: { module: Module; nod
   return (
     <>
       <Text label="Title" value={n.title} onChange={(title) => onChange({ ...n, title })} />
+      {n.type === 'topic' && (
+        <>
+          <Text label="Text" rows={8} value={n.body} onChange={(body) => onChange({ ...n, body })} hint="Leave a blank line between paragraphs. Start a line with “- ” for a bullet." />
+          {config.urgentCare && <Check label="Show the emergency advice on this page" checked={!!n.urgent} onChange={(u) => onChange({ ...n, urgent: u || undefined })} />}
+          <fieldset className="group">
+            <legend>Video</legend>
+            <Text label="Interview question" rows={2} value={n.question} onChange={(question) => onChange({ ...n, question: question || undefined })} hint="What the clinician answers on camera. Leave empty if this page needs no video." />
+            <Text label="Points to cover" rows={4} value={n.covers} onChange={(covers) => onChange({ ...n, covers: covers || undefined })} hint="One per line. Only shown on the filming list." />
+            <MediaField kind="video" label="Video" value={n.src} onChange={(src) => onChange({ ...n, src })} />
+            <CaptionsField value={n.captions} onChange={(captions) => onChange({ ...n, captions })} />
+            {(n.also ?? []).map((a, i) => (
+              <Group key={i} title={`Extra question ${i + 1}`} onRemove={() => onChange({ ...n, also: without(n.also!, i) })}>
+                <Pick label="For" value={a.audience} options={AUDIENCE_IDS.map((x) => ({ value: x, label: AUDIENCES[x].label }))} onChange={(v) => onChange({ ...n, also: replace(n.also!, i, { ...a, audience: v as AudienceId }) })} />
+                <Text label="Question" rows={2} value={a.question} onChange={(question) => onChange({ ...n, also: replace(n.also!, i, { ...a, question }) })} />
+              </Group>
+            ))}
+            <button type="button" className="btn btn-small" onClick={() => onChange({ ...n, also: [...(n.also ?? []), { audience: 'gp', question: '' }] })}>Add a question for another audience</button>
+          </fieldset>
+          <fieldset className="group">
+            <legend>Picture</legend>
+            <Text label="Picture idea" rows={2} value={n.imageIdea} onChange={(v) => onChange({ ...n, imageIdea: v || undefined })} hint="What picture would help. Shown on drafts until you add one." />
+            <MediaField kind="image" label="Picture" value={n.image?.src} onChange={(src) => onChange({ ...n, image: src ? { alt: '', ...n.image, src } : undefined })} />
+            {n.image && (
+              <>
+                <Text label="Describe the picture" rows={2} value={n.image.alt} onChange={(alt) => onChange({ ...n, image: { ...n.image!, alt } })} hint="Read aloud to people who can’t see it." />
+                <Text label="Caption (optional)" value={n.image.caption} onChange={(v) => onChange({ ...n, image: { ...n.image!, caption: v || undefined } })} />
+              </>
+            )}
+          </fieldset>
+          {n.links.map((l, i) => (
+            <Group key={l.id} title={`Link ${i + 1}`} onRemove={() => onChange({ ...n, links: without(n.links, i) })}>
+              <Text label="Link text" value={l.label} onChange={(label) => onChange({ ...n, links: replace(n.links, i, { ...l, label }) })} />
+              <NextPick module={m} self={n.id} value={l.next} onChange={(next) => onChange({ ...n, links: replace(n.links, i, { ...l, next }) })} label="Goes to" />
+            </Group>
+          ))}
+          <button type="button" className="btn" onClick={() => onChange({ ...n, links: [...n.links, newLink()] })}>Add link</button>
+        </>
+      )}
       {n.type === 'video' && (
         <>
           <Text label="Script" rows={8} value={n.script} onChange={(script) => onChange({ ...n, script })} hint="Shows on a card until the video is ready, then becomes the transcript." />
-          <Text label="Video link" value={n.src} onChange={(src) => onChange({ ...n, src: src || undefined })} hint={urlHint(n.src, 'A direct link to an MP4 or WebM file')} />
-          <Text label="Captions" rows={4} value={n.captions} onChange={(captions) => onChange({ ...n, captions: captions || undefined })} hint="Paste WebVTT text. It starts with WEBVTT." />
+          <MediaField kind="video" label="Video" value={n.src} onChange={(src) => onChange({ ...n, src })} />
+          <CaptionsField value={n.captions} onChange={(captions) => onChange({ ...n, captions })} />
         </>
       )}
       {n.type === 'info' && (
@@ -134,7 +173,7 @@ export function NodeForm({ module: m, node: n, onChange }: { module: Module; nod
           ))}
         </>
       )}
-      {'next' in n && <NextPick module={m} self={n.id} value={n.next} onChange={(next) => onChange({ ...n, next })} />}
+      {'next' in n && <NextPick module={m} self={n.id} value={n.next} onChange={(next) => onChange({ ...n, next })} label={n.type === 'topic' ? 'Returns to' : undefined} />}
     </>
   );
 }
